@@ -1,0 +1,11 @@
+Maven
+Maven summary
+maven
+Maven is a build automation and dependency management tool for Java based on convention over configuration.<br/>
+You describe your project declaratively in one file <code>pom.xml</code> 
+(what it is, what libraries it needs, how to build it), and Maven handles the rest.<br/>
+It downloads dependencies transitively from a central repository [Maven Central] and caches them locally.<br/>
+Builds follow a fixed lifecycle of phases like compile -> test -> package -> install, 
+and plugins are bound to these phases to do the actual work.<br/>
+In short: POM defines what, Maven Central provides dependencies, and the lifecycle defines when things are built.<br/>
+<code>settings.xml</code> holds secrets, mirrors, etc. and is local.

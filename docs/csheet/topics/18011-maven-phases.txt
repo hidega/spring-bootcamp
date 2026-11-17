@@ -1,0 +1,6 @@
+Maven
+Maven phases
+maven phases
+The steps of a build lifecycle in order.<br/>
+validate -> compile -> test -> package -> verify -> install -> deploy<br/>
+Plugin goal vs phase. Phase = when (e.g. compile), Goal = what (compiler:compile). Phase triggers goals.

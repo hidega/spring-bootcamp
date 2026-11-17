@@ -1,0 +1,17 @@
+Boot
+
+WebMvc
+
+Data
+
+Kafka
+
+Redis
+
+OAuth2
+
+Batch
+
+Logging and tracing
+
+

@@ -1,0 +1,10 @@
+Maven
+Well known Maven plugins 
+maven surefire antrun plugin
+<code>maven-compiler-plugin</code>  compiles your Java code from the standard location Maven specifies<br/>
+<code>maven-surefire-plugin</code>  is the default plugin for running unit tests<br/>
+<code>maven-jar-plugin creates</code>  a .jar file from the compiled project classes and resource<br/>
+<code>maven-failsafe-plugin</code>  is designed to run integration tests<br/>
+<code>maven-checkstyle-plugin</code>  runs checkstyle code inspections<br/>
+<code>maven-antrun-plugin</code>  runs Ant tasks<br/>
+<code>spring-boot-maven-plugin</code>  collects all the jars on the classpath and builds a single, runnable "über-jar"

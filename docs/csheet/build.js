@@ -58,7 +58,7 @@ const createHtmlPage = (c) =>
     <script type="text/javascript" src="csheet.js"></script>
   </head>
   <body> 
-    <div class="cs-bg" id="cs-bg">
+    <div class="cs-bg" id="cs-bg" tabindex="0">
 
 ${c}
       <div class="cs-keyboard">

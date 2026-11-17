@@ -1,0 +1,7 @@
+K8s
+Kubernetes API server and etcd
+apiserver etcd
+<b>API Server</b> is the single front door of the cluster. Every kubectl, Helm, ArgoCD, and every K8s component talks
+to the API Server via REST. Nothing talks to etcd directly.<br/>
+<b>etcd</b> is the distributed key-value database behind the API Server where all cluster state is stored 
+(what Pods should run, secrets, config). As a dev you never touch it directly, but it's the reason K8s is consistent.

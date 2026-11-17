@@ -99,7 +99,7 @@ const onKeyClick = (e) => {
   } else if(e.target.innerHTML === 'Down') {
     doScroll(-0.3333);
   } else {
-    entryField.innerHTML += e.target.innerHTML.toLowerCase();
+    entryField.innerHTML += e.target.innerHTML?.toLowerCase();
     updateResultsPanel(entryField.innerHTML);
   }
 };
@@ -128,8 +128,25 @@ const buildIndex = () => {
   window.csheet.index = index;
 };
 
+const onKeyPush = (e) => {
+  const f = { target: { innerHTML: '' } };
+  if(/^[a-z0-9]$/.test(e.key)) {
+    f.target.innerHTML = e.key; 
+  } else if(e.key === 'Escape' ) {
+    f.target.innerHTML = 'Clear';
+  } else if(e.key === 'PageDown') {
+    f.target.innerHTML = 'Up';
+  } else if(e.key === 'PageUp') {
+    f.target.innerHTML = 'Down';
+  } else if(e.key === 'Backspace') {
+    f.target.innerHTML = 'Bksp';
+  }
+  f.target.innerHTML && onKeyClick(f);
+};
+
 const enableKeyboard = () => {
   buildIndex();
+  document.getElementById('cs-bg').addEventListener('keydown', onKeyPush);
   Array.from(document.querySelectorAll('.cs-keyboard .cs-key'))
     .forEach((e) => e.addEventListener('click', onKeyClick));
 };

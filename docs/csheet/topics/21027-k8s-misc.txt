@@ -1,0 +1,9 @@
+K8s
+Kubernetes artifacts
+configmap readiness liveness actuator namespace secret probe
+<b>ConfigMap / Secret</b> - Externalized config. Instead of baking application-prod.yml into image, you mount 
+it as ConfigMap/Secret. Same image runs everywhere.<br/>
+<b>Liveness / Readiness Probes</b> - K8s calls your Actuator endpoints: readinessProbe: /actuator/health/readiness 
+(is app ready to receive traffic?) and livenessProbe: /actuator/health/liveness (is app stuck? should I restart it?).<br/>
+<b>Namespace</b> - In Kubernetes, namespaces are utilized to segregate the resources it handles into distinct and non-intersecting 
+collections.

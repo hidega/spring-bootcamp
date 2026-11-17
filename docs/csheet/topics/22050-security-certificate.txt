@@ -1,0 +1,6 @@
+Security
+Certificate
+certificate
+A certificate, usually X.509, is a structured data record - identity, public key, validity period, issuer - 
+encoded in a standard format like PEM/DER, plus a cryptographic hash of that data signed by a trusted issuer's private key. 
+So it binds an identity to a public key, and anyone can verify the binding with the issuer's public key.

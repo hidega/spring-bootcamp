@@ -1,0 +1,155 @@
+@Entity
+@Inheritance(strategy=InheritanceType.SINGLE_TABLE) // default
+@DiscriminatorColumn(name="EMP_TYPE")
+//@Inheritance(strategy=InheritanceType.JOINED) // @DiscriminatorColumn van
+//@Inheritance(strategy=InheritanceType.TABLE_PER_CLASS)
+@Access(AccessType.FIELD)
+@Table(name="employees")
+@EntityListeners(AuditingEntityListener.class)
+public class Employee extends AbstractBaseEntity {
+  @Id 
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  //----------
+  // @GeneratedValue(strategy=GenerationType.AUTO)
+  //----------
+  // @TableGenerator(name="Emp_Gen" table="ID_GEN", pkColumnName="GEN_NAME", valueColumnName="GEN_VAL")
+  // @GeneratedValue(generator="Emp_Gen") 
+  //----------
+  // @SequenceGenerator(name="Emp_Gen", sequenceName="Emp_Seq")
+  // @GeneratedValue(generator="Emp_Gen")
+  @Column(name="id")
+  private Long id;
+
+  @Enumerated(EnumType.STRING)
+  private EmployeeType type;
+
+  @Column(name = "rawTextData", columnDefinition = "TEXT")
+  private String rawTextData;
+
+  @Basic(fetch=FetchType.LAZY)
+  @Column(name="comment")
+  private String comments;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "attributes", columnDefinition = "jsonb")
+  private Map<String, Object> attributes;
+
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
+
+  @ManyToOne
+  @JoinColumn(name="DEPT_ID", orphanRemoval=true, cascade=CascadeType.PERSIST, CascadeType.REMOVE) // MERGE, DETACH, REFRESH
+  private Department department;
+
+  @ManyToMany
+  @JoinTable(name="EMP_PROJ", joinColumns=@JoinColumn(name="EMP_ID"), inverseJoinColumns=@JoinColumn(name="PROJ_ID"))
+  private List<Project> projects;
+
+  @Convert(converter = StringListConverter.class)
+  private List<String> tags;
+
+  @OneToOne
+  @JoinColumn(name="PSPACE_ID")
+  private ParkingSpace parkingSpace;
+
+  @Embedded
+  @AttributeOverrides({ @AttributeOverride(name="zip", column=@Column(name="POSTAL_CODE")) })
+  @NotNull
+  private Address address;
+
+  @Size(max=40)
+  @Column(name="SPEC_ID")
+  private String specId;
+
+  @Version private int version; // optimistic locking
+
+  public int getId() { ... }
+
+  @Access(AccessType.PROPERTY) 
+  @Column(name="PHONE")
+  public String getPhoneNumberForDb() { ... }
+}
+
+@Embeddable
+public class Address { 
+  @Column(name="ZIP_CODE")
+  private String zip;
+  // ...
+}
+
+@Entity
+public class Project {
+  @ManyToMany(mappedBy="projects")
+  private List<Employee> employees;
+  // ...
+}
+
+@Entity
+public class ParkingSpace {
+  @OneToOne(mappedBy="parkingSpace")
+  private Employee employee;
+  // ...
+}
+
+
+@Converter
+public class StringListConverter implements AttributeConverter<List<String>, String> {
+    @Override
+    public String convertToDatabaseColumn(List<String> list) { ... }
+
+    @Override
+    public List<String> convertToEntityAttribute(String joined) { ... }
+}
+
+
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+public abstract class AbstractBaseEntity {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @CreatedDate
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
+
+  @LastModifiedDate
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
+
+  // Getters and setters...
+}
+
+@NamedEntityGraph(
+  name = "post-entity-graph-with-comment-users",
+  attributeNodes = {
+    @NamedAttributeNode("subject"),
+    @NamedAttributeNode("user"),
+    @NamedAttributeNode(value = "comments", subgraph = "comments-subgraph"),
+  },
+  subgraphs = {
+    @NamedSubgraph(
+      name = "comments-subgraph",
+      attributeNodes = {
+        @NamedAttributeNode("user")
+      }
+    )
+  }
+)
+@Entity
+public class Post {
+
+    @OneToMany(mappedBy = "post")
+    private List<Comment> comments = new ArrayList<>();
+    //...
+}
+
+@Entity
+@Table(name="CONTRACT_EMP")
+@DiscriminatorValue("1")
+public class ContractEmployee extends Employee { ... }
+
+
+
+
+

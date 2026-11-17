@@ -16,10 +16,10 @@ Topics by prefix
     window functions
 
 15. JPA [3]
-    persistence unit, transactions, ORM and multiplicities, entity and lifecycle,
-    entity manager and factory, persistence class, persistence unit and context, n plus one problem,
-    JPQL, criteria queries, attribute converter, JSON mapping, table inheritance eg. SINGLE_TABLE,
-    rollback strategy, entity listeners
+    persistence unit and context, transactions, ORM and multiplicities, entity and lifecycle,
+    entity manager and factory, persistence class, n plus one problem, JPQL, criteria queries,
+    attribute converter, JSON mapping, table inheritance eg. SINGLE_TABLE,
+    rollback strategy (on exception), entity listeners
 
 16. Spring [4]
     bean lifecycle, (auto)configuration, events, annotations usage, AOP, security, MVC and security, 
@@ -31,9 +31,9 @@ Topics by prefix
     unit tests w/ JUnit 5 + AssertJ, mocking w/ Mockito, coverage w/ JaCoCo, TDD, BDD, Gherkin, @SpringBootTest
     Spring web MVC test, Spring Data integration test w/ zonky
 
-18. Maven, Gradle [1]
+18. Maven, Gradle [+]
     phases, super pom, example pom root, example pom child, notable plugins, dependency management, exclusion,
-    plugin management, archetypes, profiles, gradle summary and comparison with maven
+    scopes, plugin management, archetypes, profiles, gradle summary and comparison with maven
 
 19. Git [+]
     checkout, clone, pull, push, rebase -i, rebase vs merge, cherry picking, fetch, stash, init, 
@@ -42,11 +42,11 @@ Topics by prefix
 20. CICD [-]
     Jenkins, GoCD, Sonar, checkstyle
 
-21. Containerization [1]
+21. K8s [+]
     OCI, docker and podman, orchestration, K8s, Helm charts, Terraform 
 
 22. Security [2]
-    basics, keys, certs, TLS, OAuth2, OpenID Connect
+    PKCS12, certificates, OAuth2 and OpenID Connect, TLS
 
 23. Messaging [2]
     Kafka, JMS, RabbitMQ
@@ -65,4 +65,3 @@ Topics by prefix
 
 28. Cloud experience, AI experience
 
-[total 26]

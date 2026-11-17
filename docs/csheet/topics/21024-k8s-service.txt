@@ -1,0 +1,6 @@
+K8s
+Kubernetes Services
+service
+Pods have ephemeral IPs. A <b>Service</b> is a stable virtual IP + DNS name (e.g. my-service:8080) 
+that load-balances to the current healthy Pods. This is how microservices find each other inside K8s. 
+A RestTemplate calls http://order-service, not a Pod IP.

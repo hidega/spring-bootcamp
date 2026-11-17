@@ -1,0 +1,13 @@
+Maven
+Dependency scopes
+maven scope compile provided runtime 
+<code><b>compile</b></code> : The default dependency scope. These dependencies are available in all classpaths of a 
+  project, and are also propagated to dependent projects.<br/>
+<code><b>provided</b></code> : We expect the JDK or a container to provide the dependency at runtime. 
+  This scope is only available on the compilation and test classpath, and is not transitive.<br/>
+<code><b>runtime</b></code> : It is required for execution. It is available in the <code>runtime</code> and
+  <code>test</code> classpaths.It is not present in the <code>compile</code> classpath.<br/>
+<code><b>test</b></code> : This scope is used for dependencies that are required for test compilation and execution phases. 
+  This scope is not transitive.<br/>
+<code><b>system</b></code> : Same as <code>provided</code>, except that you have to provide the JAR that contains it explicitly.<br/>
+<code><b>import</b></code> : This scope is only used on a dependency of type <code>pom</code> in the <dependencyManagement> section. 

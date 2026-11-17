@@ -1,0 +1,5 @@
+JPA
+Element collections
+elementcollections
+@ElementCollection is a JPA mechanism used to map collections of basic types or @Embeddable objects that lack their own database identity.<br/>
+In practice, it's rarely used in production. Because elements lack primary keys, JPA often manages them inefficiently — such as executing a blanket DELETE and re-inserting the whole collection on updates. Most teams prefer a full @OneToMany entity relationships.

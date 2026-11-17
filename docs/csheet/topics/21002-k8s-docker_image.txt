@@ -1,0 +1,7 @@
+K8s
+Docker image
+image
+Docker images are executable packages (bundled with application code & dependencies, software packages, etc.) 
+for the purpose of creating containers. Docker images can be deployed to any docker environment and 
+the containers can be spun up there to run the application.<br/>
+A Dockerfile is a text file that has all commands which need to be run for building a given image.

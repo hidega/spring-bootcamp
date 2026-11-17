@@ -1,0 +1,9 @@
+K8s
+Kubernetes Replica sets and Deployments
+replicaset deployment
+<b>ReplicaSets</b> ensures the desired number of identical Pods are running. 
+A ReplicaSet watches and recreates a Pod if one crashes. Developers almost never create a ReplicaSet directly,
+they create a Deployment, and Deployment manages the ReplicaSet and handles rolling updates.<br/>
+<b>Deployments</b> are a higher-level management mechanism for ReplicaSets. While the Replication Controller 
+manages the scale of the ReplicaSet, Deployments will manage what happens to the ReplicaSet – whether 
+an update has to be rolled out, or rolled back, etc.

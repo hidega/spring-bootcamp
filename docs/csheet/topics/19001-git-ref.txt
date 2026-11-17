@@ -1,0 +1,5 @@
+Git
+Git ref
+ref
+A ref is an indirect way of referring to a commit. You can think of it as a user-friendly alias for 
+a commit hash. This is Git’s internal mechanism of representing branches and tags.

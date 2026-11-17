@@ -1,0 +1,7 @@
+Maven
+Maven vs Gradle
+gradle
+Both use the same dependency coordinates and Maven Central, but their philosophy is different.
+Maven is XML-based and very declarative with convention over configuration and a fixed lifecycle, which makes it very standardized.
+Gradle is more flexible, uses a Groovy or Kotlin DSL, and is known for better performance thanks to its daemon, build cache, 
+and incremental builds, which is why it's popular for large multi-module and Android projects.

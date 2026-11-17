@@ -1,0 +1,8 @@
+K8s
+Docker components
+docker
+<b>Docker Client</b> : This component performs “build” and “run” operations for the purpose of opening communication 
+with the docker host.<br/>
+<b>Docker Host</b> : This component has the main docker daemon and hosts containers and their associated images. 
+The daemon establishes a connection with the docker registry.<br/>
+<b>Docker Registry</b> : This component stores the docker images. There can be a public registry or a private one.

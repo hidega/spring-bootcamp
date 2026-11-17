@@ -1,0 +1,6 @@
+K8s
+Kubernetes
+k8s kubernetes
+Kubernetes is an open-source container orchestration system for automating software deployment, scaling, 
+and management. K8s decides where to run 50 copies of that container across 20 machines, restarts them when they die, 
+scales them, and updates them without downtime.

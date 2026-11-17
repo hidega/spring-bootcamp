@@ -1,0 +1,1545 @@
+J A V A   G E N E R A L
+-----------------------
+
+* What are the different types of memory areas allocated by JVM?
+
+- ClassLoader: It is a component of JVM used to load class files.
+- Class (Method) Area: It stores per-class structures such as the runtime constant pool, field and 
+  method data, and the code for methods.
+- Heap: Heap is created a runtime and it contains the runtime data area in which objects are allocated.
+- Stack: Stack stores local variables and partial results at runtime. It also helps in method invocation 
+  and return value. Each thread creates a private JVM stack at the time of thread creation.
+- Native Method Stack: This area is reserved for all the native methods used in the application.
+
+
+* How do ClassLoaders work in Java?
+
+In Java, ClassLoader is a class that is used to load files in JVM. ClassLoader loads files from their 
+physical file locations e.g. Filesystem, Network location etc. There are three main types of ClassLoaders 
+in Java. 
+- Bootstrap ClassLoader: This is the first ClassLoader, it loads classes from rt.jar file.
+- Extension ClassLoader: It loads class files from jre/lib/ext location.
+- Application ClassLoader: This ClassLoader depends on CLASSPATH to find the location of class files. 
+ 
+
+* What are the main principles of Object Oriented Programming?
+
+Abstraction, Encapsulation, Inheritance, Polymorphism.
+
+
+* What is encapsulation in Java?
+
+Encapsulation in Java is a mechanism of wrapping the data (variables) and code acting on the data (methods) 
+together as a single unit. In encapsulation, the variables of a class will be hidden from other classes, 
+and can be accessed only through the methods of their current class. To achieve encapsulation in Java, 
+declare the variables of a class as private, and provide public setter and getter methods to modify 
+and view the variables values.
+
+
+* What is abstraction in Java?
+
+Data abstraction is the process of hiding certain details and showing only essential information to 
+the user. Abstraction can be achieved with either abstract classes or interfaces in Java.
+
+
+* How will you implement method overloading in Java?
+
+In Java, a class can have multiple methods with same name but different arguments. It is called Method 
+Overloading. To implement method overloading we have to create two methods with same name in a class 
+and do one/more of the following: Use different number of parameters, different data type of parameters, 
+different sequence of data type of parameters.
+
+
+* How do we implement method overriding in Java?
+
+To override a method, we just provide a new implementation of a method with same name in subclass. Java 
+does not allow overriding a static method. If you create a static method with same name in subclass, 
+then it is a new method, not an overridden method (to override a method, you need an instance of a class).
+
+
+* What is Runtime Polymorphism?
+
+Runtime Polymorphism or Dynamic Polymorphism is the polymorphism that exists at runtime. In case of 
+method overriding it is not known which method will be called at runtime. Based on the type of object, 
+JVM decides the exact method that should be called. We create Runtime Polymorphism by implementing
+methods at two levels of inheritance in Java.
+
+
+* What is the order of execution of initializer code blocks?
+
+-> static blocks of super classes
+-> static blocks of the class
+-> init blocks of super classes
+-> constructors of super classes
+-> init blocks of the class
+-> constructors of the class
+
+
+* What is the difference between static and dynamic binding?
+
+In Static binding references are resolved at compile time. In Dynamic binding references are resolved 
+at runtime. E.g.
+
+Person p = new Person();
+p.walk(); // Java compiler resolves this binding at compile time.
+public void walk(Object o) {
+  ((Person) o).walk(); // this is dynamic binding.
+}
+
+
+* How does Garbage Collection work in Java?
+
+Java has an automated process called Garbage Collector for Memory Management. It is a daemon in JVM 
+that monitors the memory usage and performs memory cleanup. Once JVM is low on memory, GC process finds 
+the unused objects that are not referenced by other objects. These unused objects are cleaned up by 
+Garbage Collector daemon in JVM.
+
+
+* When does an object become eligible for Garbage Collection in Java?
+
+An object can be Garbage Collected by JVM, if it is not reachable. There are two cases for deciding 
+eligibility of objects for Garbage Collection: When an Object/instance that cannot be reached by a live 
+thread, or a set of circularly referenced instances that cannot be reached by any other instance outside 
+that set.
+
+
+*  Why String is Immutable? 
+
+- String Pool: String Pool is possible only because String is Immutable in Java. If the string is already 
+present in the pool, then instead of creating a new object, old object’s reference is returned. This 
+way different String variables can refer to the same reference in the pool, thus saving a lot of heap 
+space also. If String is not immutable then changing the string with one reference will lead to the 
+wrong values to other string variables having the same reference.
+- Security:  Because String is immutable, these values can’t be changed. 
+- Multi-threading: Since String is immutable, it is safe for multithreading. Strings are implicitly 
+thread-safe.
+- Caching: Since string is immutable, the hashcode will remain the same, so it can be cached without 
+worrying about the changes. 
+
+
+* How aggregation and composition are different concepts?
+
+In OOPS, Aggregation and Composition are the types of association relations. A composition is a strong 
+relationship. If the composite object is destroyed, then all its parts are destroyed. E.g. A Car has 
+a Steering Wheel. If Car object is destroyed, then there is no meaning of Steering Wheel. In Aggregation, 
+the relationship is weaker than Composition. E.g. A Library has students. If a Library is destroyed, 
+Students still exist. So Library and Student are related by Aggregation. A Library has Books. If Library 
+is destroyed, the Books are also destroyed. Books of a Library cannot exist without the Library. So 
+Book and Library are related by Composition.
+
+
+* What are the different types of References in Java?
+
+Strong Reference, soft Reference, weak Reference, phantom Reference.
+
+
+* How many types of nested classes are in Java?
+
+Java provides four types of nested (aka inner) classes: member inner class, local inner class, 
+anonymous inner class, static nested class.
+
+
+* How many objects does following code create?
+
+String s = new String("HelloWorld");
+The above code creates two objects. One object is created in String constant pool and the other is created 
+on the heap in non-pool area.
+
+
+* Important methods on Object?
+
+clone(), equals(), finalize(), getClass(), hashCode(), notify(), notifyAll(), toString(), wait()
+
+
+* How will you efficiently remove elements while iterating a Collection?
+
+The right way to remove elements from a collection while iterating is by using ListIterator.remove() method. E.g.
+
+ListIterator<Integer> iter = myList.iterator();
+while(iter.hasNext()) {
+  itr.remove();
+}
+
+
+* Difference between Comparable and Comparator
+
+The Comparable<T> interface provides int compareTo(T t) method to sort elements. The Comparator interface 
+provides int compare(T o1, T o2) method to sort elements.
+
+
+* What some Java Collection classes that implement Set interface?
+
+AbstractSet, EnumSet, HashSet, LinkedHashSet, TreeSet.
+
+
+* Can we create a generic array in Java?
+
+Java does not allow creation of array with generics as elements. In Java an array has to know the type 
+information of its elements at runtime.
+
+
+* What is a process and thread in the context of Java?
+
+In Java, a process refers to the running of Java Virtual Machine (JVM). But a thread lives within a 
+JVM and it can be created or stopped by the Java application at runtime
+
+
+* What is a Thread in Java?
+
+A thread in Java is a lightweight process that runs within another process or thread. It is an independent 
+path of execution in an application. JVM gives each thread its own method-call stack. When we start 
+JVM, Java starts one thread. This thread calls the main method of the class passed in argument to java 
+call.
+
+
+* What is the priority of a Thread and how it is used in scheduling?
+
+In Java, every Thread has a priority. This priority is specified as a number between 1 to 10. We can 
+set following three priorities on a Thread object in Java. Default priority of a thread is 5 NORM_PRIORITY. 
+The value of MIN_PRIORITY is 1 and the value of MAX_PRIORITY is 10. Scheduler in Java schedules different 
+threads based on the priority of a thread. It is also known as pre-emptive scheduling. The thread with 
+higher priority gets preference in execution over a thread with lower priority.
+
+
+* What is a Monitor in Java?
+
+A monitor is a synchronization mechanism that allows threads to have:
+- mutual exclusion: only one thread can execute the method at a certain point in time, using locks,
+- cooperation: the ability to make threads wait for certain conditions to be met, using wait-set.
+Monitors provide three main features to the concurrent programming:
+- only one thread at a time has mutually exclusive access to a critical code section,
+- threads running in a monitor could be blocked while they’re waiting for certain conditions to be met,
+- one thread can notify other threads when conditions they’re waiting on are met.
+A critical section is a part of the code that accesses the same data through different threads. In Java, 
+we use the synchronized keyword to mark critical sections. 
+
+
+* What are the different states of a Thread in Java?
+
+- New: In the New state the thread has not yet started. After start it will be Runnable.
+- Runnable: A thread is waiting for execution. The Scheduler runs the thread which will bw in Running 
+state.
+- Running: The thread is running. By Thread::interrupt() it will be switched to Runnable state. After 
+exit, the thread will be in Terminated state. After Object::wait(), it will be in Non Runnable state. 
+- Non Runnable: After Object::notify() it will be in Runnable state.
+- Terminated: A thread that has exited is in Terminated state.
+
+
+* How will you create directly a Thread in Java?
+
+There are two main ways to create a thread in Java.
+- Extend Thread class: We can extend java.lang.Thread class and implement run() method. On calling start() 
+method it will start a new thread.
+- Implement Runnable interface: We can implement java.lang.Runnable interface and pass the implemented 
+object to the constructor of java.lang.Thread class. On calling start() it will start a new thread.
+
+
+* Can we wake up a thread that has been put to sleep by using Thread.sleep() method?
+
+We can use interrupt() method of java.lang.Thread class to interrupt a thread that is in sleep state.
+
+
+* How can we make sure that Parent thread waits for termination of Child thread?
+
+We can use join() method for this purpose. On calling join() method, current thread waits for the child 
+thread to which it joins to finish. Sample code is as follows:
+
+Thread myThread = new Thread(new Runnable() {
+  public void run() { }
+});
+myThread.start();
+myThread.join();
+
+
+* Do we have re-entrant property in intrinsic locks?
+
+Yes. An intrinsic lock can be accessed by the same thread multiple times. So an Intrinsic lock is re-entrant. 
+If it is not allowed then the code that acquires a lock would have to avoid acquiring the lock that 
+it has already acquired. 
+
+
+* Some problems with singlteon implementations
+
+Reflection, cloning, serialization, thread safety.
+
+
+* Thread-safe singleton class
+
+public class A {
+  private A() {}
+  private static volatile A instance;
+  public A getInstance() {
+    A localRef = instance;
+    if (localRef == null) {
+      synchronized (A.class) {
+        localRef = instance;
+        if(localRef == null) {
+          instance = localRef = new A();
+        }
+      }
+    }
+    return localRef;
+  }
+}
+
+
+* Can you check if following code is thread-safe?
+
+public class SingletonDoubleCheck {
+  private SingletonDoubleCheck instance = null;
+  public SingletonDoubleCheck getInstance() {
+    if (instance == null) {
+      synchronized (SingletonDoubleCheck.class) {
+        if (instance == null) {
+          instance = new SingletonDoubleCheck();
+        }
+      }
+    }
+    return instance;
+  }
+}
+
+This code is not thread-safe. We check the value of instance second time in the synchronized block. 
+But the JIT compiler can rearrange the Bytecode in such a way that the reference to SingletonDoubleCheck 
+instance will be set before the execution of constructor. Due to this the method getInstance() will 
+return an object that may not have been initialized properly. We can use the keyword volatile for instance 
+to make this threadsafe code. Any variables that is marked as volatile will be visible to other threads 
+only after the completion of the constructor of the object. 
+
+
+* What does the wait() method do?
+
+Causes the current thread to wait until either another thread invokes the notify() method or the notifyAll() 
+method for this object, or a specified amount of time has elapsed. The current thread must own this 
+object's monitor. This method causes the current thread (call it T) to place itself in the wait set 
+for this object and then to relinquish any and all synchronization claims on this object. Thread T becomes 
+disabled for thread scheduling purposes and lies dormant until one of four things happens:
+- Some other thread invokes the notify method for this object and thread T happens to be arbitrarily 
+chosen as the thread to be awakened.
+- Some other thread invokes the notifyAll method for this object.
+- Some other thread interrupts thread T.
+- The specified amount of real time has elapsed, more or less. 
+The thread T is then removed from the wait set for this object and re-enabled for thread scheduling. 
+It then competes in the usual manner with other threads for the right to synchronize on the object; 
+once it has gained control of the object, all its synchronization claims on the object are restored 
+to the status quo ante - that is, to the situation as of the time that the wait method was invoked. 
+Thread T then returns from the invocation of the wait method. Thus, on return from the wait method, 
+the synchronization state of the object and of thread T is exactly as it was when the wait method was 
+invoked. 
+
+
+* What does the notify() method do?
+
+Wakes up a single thread that is waiting on this object's monitor. If any threads are waiting on this 
+object, one of them is chosen to be awakened. The choice is arbitrary and occurs at the discretion of 
+the implementation. A thread waits on an object's monitor by calling one of the wait methods.
+The awakened thread will not be able to proceed until the current thread relinquishes the lock on this 
+object. The awakened thread will compete in the usual manner with any other threads that might be actively 
+competing to synchronize on this object; for example, the awakened thread enjoys no reliable privilege 
+or disadvantage in being the next thread to lock this object.
+This method should only be called by a thread that is the owner of this object's monitor. A thread becomes 
+the owner of the object's monitor in one of three ways:
+- By executing a synchronized instance method of that object.
+- By executing the body of a synchronized statement that synchronizes on the object.
+- For objects of type Class, by executing a synchronized static method of that class. 
+Only one thread at a time can own an object's monitor.
+
+
+* What is the Producer-Consumer problem?
+
+The problem describes two processes, the producer and the consumer, who share a common, fixed-size buffer 
+used as a queue. The producer's job is to generate data, put it into the buffer and start again. At 
+the same time, the consumer is consuming the data (i.e. removing it from the buffer), one piece at a 
+time. The problem is to make sure that the producer won't try to add data into the buffer, if it's full 
+and that the consumer won't try to remove data from an empty buffer.
+  The solution for the producer is to either go to sleep or discard data if the buffer is full. The next 
+time the consumer removes an item from the buffer, it notifies the producer, who starts to fill the 
+buffer again. In the same way, the consumer can go to sleep if it finds the buffer empty. The next time 
+the producer puts data into the buffer, it wakes up the sleeping consumer.
+
+
+*  What is Executor Framework in Java?
+
+Executor Framework is an abstraction to managing multiple threads by yourself. We don’t have to create 
+new threads every time; with executor framework we use Thread pools. The tasks that are submitted to 
+the executor will be executed by the worker threads. If there are more tasks than the threads in the 
+pool, they can be added in a Queue and as soon as one of thread is finished with a task, it can pick 
+the next one from this Queue or else, it will be added back in the pool waiting for a task to be assigned.
+
+
+* Some Executors
+
+- SingleThreadExecutor has only one thread and is used to execute tasks in a sequential manner. If the 
+thread dies due to an exception while executing the task, a new thread is created to replace the old 
+thread and the subsequent tasks are executed in the new thread.
+- FixedThreadPoolExecutor is an executor with a fixed number of threads. The tasks submitted to this 
+executor are executed by the specified number of threads and if there are more tasks than the number 
+of threads, then those tasks will be added in a queue.
+- CachedThreadPoolExecutor is mainly used when there are many short-lived tasks to be executed. Here 
+the number of threads of this executor pool is not bounded. 
+- ScheduledExecutor can be used when you want to schedule your tasks, like run them at regular intervals 
+or run them after a given delay.
+
+
+* What is the relation between Executor and ExecutorService interface?
+
+Executor interface has only execute(Runnable) method. The implementing class of this interface has to 
+execute the given Runnable instance passed to execute() method at some time in the future.
+ExecutorService interface extends Executor interface. It provides additional methods like- invokeAny(), 
+invokeAll(), shutdown(), awaitTermination(), submit(Future). These method provide the ability to shutdown 
+the thread so that further requests can be rejected. Also it provides ability to invoke a collection 
+of Callable tasks.
+
+
+* What are the scenarios suitable for using Fork/Join framework?
+
+ForkJoinPool class is in the center of Fork/Join framework. It is a thread pool that can execute instances 
+of ForkJoinTask. ForkJoinTask class provides the fork() and join() methods. The fork() method is used 
+to start the asynchronous execution of a task. The join() method is used to await the result of the 
+computation.
+
+
+* What are the minimum requirements for a Deadlock situation in a program?
+
+- Mutual exclusion: There has to be a resource that can be accessed by only one thread at any point 
+of time.
+- Resource holding: One thread locks one resource and holds it, and at the same time it tries to acquire 
+lock on another mutually exclusive resource.
+- No preemption: There is no pre-emption mechanism by which resource held by a thread can be freed after 
+a specific period of time.
+- Circular wait: There can be a scenario in which two or more threads lock one resource each and they 
+wait for each other’s resource to get free. This causes circular wait among threads for same set of 
+resources.
+
+
+*  How can we prevent a Deadlock?
+
+At least one requirement for a deadlock has to be removed:
+- Mutual exclusion: We can use optimistic locking to prevent mutual exclusion among resources.
+- Resource holding: A thread has to release all its exclusive locks if it does not succeed in acquiring 
+all exclusive locks for resources required.
+- No preemption: We can use timeout period for an exclusive lock to get free after a given amount of 
+time.
+- Circular wait: We can check and ensure that circular wait does not occur, when all exclusive locks 
+have been acquired by all the threads in the same sequence.
+
+
+* What is a Livelock?
+
+Livelock is a scenario in which two or more threads block each other by responding to an action caused 
+by another thread. In a deadlock situation two or more threads wait in one specific state. In a Livelock 
+scenario, two more threads change their state in such a way that it prevents progress on their regular 
+work. E.g. Consider scenario in which two threads try to acquire two locks. They release a lock that 
+they have acquired, when they cannot acquire the second lock. In a Livelock situation, both threads 
+concurrently try to acquire the locks. Only one thread would succeed, the second thread may succeed 
+in acquiring the second lock. Now both threads hold two different locks. And both threads want to have 
+both locks. So they release their lock and try again from the beginning. This situation keeps repeating 
+multiple times.
+
+
+* What is Thread starvation?
+
+In a priority based scheduling, Threads with lower priority get lesser time for execution than higher 
+priority threads. If a lower priority thread performs a long running computation, it may happen that 
+this thread does not get enough time to finish its computations just in time. In such a scenario, the 
+tread with lower priority would starve. It will remain away from the threads with higher priority.
+
+
+* What is a Race condition?
+
+A race condition is an unwanted situation in which a program attempts to perform two or more operations 
+at the same time, but because of the logic of the program, the operations have to be performed in proper 
+sequence to run the program correctly.
+
+
+* What is the use of yield() method in Thread class?
+
+The yield() method of Thread class is used to give a hint to scheduler that the current thread wants 
+to free the processor.
+
+
+* What is the use of a ThreadLocal class?
+
+Thread-local variable is a variable restricted to a specific thread. It is like thread's own copy of 
+variable that is not shared among multiple threads.
+ThreadLocal class provides thread-local variables. Each thread accesses only its own local variables. 
+It has its own copy of the variable. By using ThreadLocal, if thread X stores a variable with value 
+x and another thread Y stores same variable with the value y, then X gets x from its ThreadLocal instance 
+and Y gets y from its ThreadLocal instance. Typically, ThreadLocal instances are private static fields 
+that are associated with the state of a thread.
+
+
+* There are two threads T1 and T2. How will you ensure that these threads run in sequence T1, T2 in Java?
+
+Thread t1 = new T1();
+t1.start();
+t1.join();
+Thread t2 = new T2();
+t2.start();
+
+
+* What are the new features released in Java 8?
+
+Lambda Expression, Stream API, Date and Time API, Functional Interface, Interface Default and Static 
+Methods, Optional, Base64 Encoding and Decoding, Nashorn JavaScript Engine, Collections API Enhancements, 
+Concurrency Enhancements, Fork/Join Framework Enhancements, Spliterator, Internal Iteration, Type Annotations 
+and Repeatable Annotations, Method Parameter Reflection, JVM Parameter Changes.
+
+
+* What is a Spliterator in Java 8?
+A Spliterator is a special type of Iterator to traverse and partition the elements of a source in Java. 
+A source can be a collection, an IO channel or a generator function. A Spliterator may traverse elements 
+individually or sequentially in bulk. 
+
+
+* What is Type Inference in Java 8?
+
+A Java compiler can see each method’s invocation and it declaration to determine what are type arguments 
+required for invocation. By Type Inference, Java can determine the types of the arguments as well as 
+the type of the result being returned. Type inference algorithm also tries to find the most specific 
+type that can work with all types of arguments.
+
+
+* Why were Default methods introduced in Java 8 Interfaces?
+
+Default methods in an Interface provide backward compatibility feature in Java 8. Let say there is an 
+interface Car that is implemented by BMW, Chevrolet and Toyota classes. Now a Car needs to add capability 
+for flying. It will require change in Car interface. Some of the car classes that do not have flying 
+capability may fail. Therefore a Default Implementation of flying methods is added in Car interface 
+so that cars with no flying capability can continue to implement the original Car interface.
+
+
+* What is the right data type to represent money in Java?
+
+BigDecimal class provides good methods to represent money.
+
+
+* Let say there is a method that throws NullPointerException in the superclass. Can we override it with 
+a method that throws RuntimeException?
+
+We can throw superclass of RuntimeException in an overridden method, but we cannot do the same if it 
+is a checked Exception.
+
+
+*  What is Cloneable?
+
+Cloneable is a marker interface in Java which needs to be implemented by a class to allow its objects 
+to be cloned. A class implements the Cloneable interface to indicate to the Object.clone() method that 
+it is legal for that method to make a field-for-field copy of instances of that class. If you try to 
+Clone an object which doesn’t implement the Cloneable interface, it will throw CloneNotSupportedException.
+
+
+* Which class contains clone method? Cloneable or Object class?
+
+clone() method is defined in Object class. Cloneable is a marker interface that doesn't contain any method.
+
+
+* Can you cast an int variable into a byte variable? What happens if the value of int is larger than byte?
+
+An int is 32 bit in Java. But a byte is just 8 bit in Java. We can cast an int to byte. But we will 
+lose higher 24 bits of int while casting. Because a byte can hold only first 8 bits of int.
+
+
+*  What is Externalizable Interface?
+
+Externalizable interface is used when we want to implement custom logic to serialize/deserialize an 
+object. Externalizable interface extends the Serializable interface, and it has two methods, writeExternal() 
+and readExternal() which are used for serialization and de-serialization.
+
+
+* You have a character array and a String. Which one is more secure to store sensitive data?
+
+Byte array, because it is mutable and can be erased.
+
+
+* Can you catch an exception thrown by another thread in Java?
+
+Yes, it can be done by using Thread.UncaughtExceptionHandler
+
+
+* Does Java pass by reference or pass by value?
+
+Java always passes parameter variables by value. Object variables in Java always point to the real object 
+in the memory heap.
+
+
+* Some Java streams terminal operations.
+
+collect(Collector), count(), reduce(...), min(Comparator), max(Comparator), toArray(), toList(), 
+findFirst(), findAny(), allMatch(), anyMatch(), forEach()
+
+
+* How to flat map a list of Lists to a List?
+
+List<List<Object>> list = getListedList();
+List<Object> flat = list.stream().flatMap(List::stream).toList();
+
+
+
+D E S I G N   P A T T E R N S
+------------------------------
+
+* Abstract factory pattern (C) 
+
+Provide an interface for creating families of related or dependent objects without specifying their 
+concrete classes.  
+
+
+* Builder pattern (C) 	
+
+Separate the construction of a complex object from its representation, allowing the same construction 
+process to create various representations. 
+
+
+* Dependency Injection pattern (C) 	
+
+A class accepts the objects it requires from an injector instead of creating the objects directly. We 
+do not create objects, rather declare how they are created.
+
+
+* Factory method pattern (C) 	
+
+Define an interface for creating a single object, but let subclasses decide which class to instantiate. 
+Factory Method lets a class defer instantiation to subclasses. 
+
+
+* Lazy initialization pattern (C) 	
+
+Tactic of delaying the creation of an object, the calculation of a value, or some other expensive process 
+until the first time it is needed. 
+
+
+* Object pool pattern (C) 	
+
+Avoid expensive acquisition and release of resources by recycling objects that are no longer in use. 
+Can be considered a generalisation of connection pool and thread pool patterns. 
+
+
+* Prototype pattern (C) 	
+
+Specify the kinds of objects to create using a prototypical instance, and create new objects from the 
+'skeleton' of an existing object, thus boosting performance and keeping memory footprints to a minimum. 
+
+
+* Singleton pattern (C) 	
+
+Ensure a class has only one instance, and provide a global point of access to it. 
+
+
+* Chain of responsibility pattern (B) 	
+
+Avoid coupling the sender of a request to its receiver by giving more than one object a chance to handle 
+the request. Chain the receiving objects and pass the request along the chain until an object handles 
+it. 
+
+
+* Command pattern (B) 	
+
+Encapsulate a request as an object, thereby allowing for the parameterization of clients with different 
+requests, and the queuing or logging of requests. It also allows for the support of undoable operations. 
+
+
+* Iterator pattern (B) 	
+
+Provide a way to access the elements of an aggregate object sequentially without exposing its underlying 
+representation. 
+
+
+* Mediator pattern (B) 	
+
+Define an object that encapsulates how a set of objects interact. Mediator promotes loose coupling by 
+keeping objects from referring to each other explicitly, and it allows their interaction to vary independently. 
+
+
+* Memento pattern (B) 	
+
+Without violating encapsulation, capture and externalize an object's internal state allowing the object 
+to be restored to this state later.  
+
+
+* Observer pattern (B)
+
+Define a one-to-many dependency between objects where a state change in one object results in all its 
+dependents being notified and updated automatically. In Observer design pattern, there is a Subject 
+that maintains the list of Observers that are waiting for any update on the Subject. Once there is an 
+update in Subject it notifies all the observers for the change. If the subject holds a strong reference 
+to observers, and observers are not de-registered in time, it can lead to memory leak.
+
+
+* State pattern (B) 
+	
+Allow an object to alter its behavior when its internal state changes. The object will appear to change 
+its class. State design pattern is used for defining the state machine for an object. Each state of 
+an object is defined in a child class of State class. When different actions are taken on an Object, 
+it can change its state.
+
+
+* Strategy pattern (B) 	
+
+Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the 
+algorithm vary independently from clients that use it. In Java, Collections.sort() method uses strategy 
+design pattern.
+
+
+* Template method pattern (B) 	
+
+Define the skeleton of an algorithm in an operation, deferring some steps to subclasses. Template method 
+lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure. 
+
+
+* Visitor pattern (B) 	
+
+Represent an operation to be performed on instances of a set of classes. Visitor lets a new operation 
+be defined without changing the classes of the elements on which it operates. 
+
+
+* Adapter or Wrapper pattern (S)	
+
+Convert the interface of a class into another interface clients expect. An adapter lets classes work 
+together that could not otherwise because of incompatible interfaces. The enterprise integration pattern 
+equivalent is the translator.
+
+
+* Composite pattern (S) 	
+
+Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat 
+individual objects and compositions of objects uniformly.
+
+
+* Decorator pattern (S) 	
+
+Attach additional responsibilities to an object dynamically keeping the same interface. Decorators provide 
+a flexible alternative to subclassing for extending functionality.
+
+
+* Delegation pattern (S) 	
+
+Extend a class by composition instead of subclassing. The object handles a request by delegating to 
+a second object (the delegate).
+
+
+* Facade pattern (S) 	
+
+Provide a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface 
+that makes the subsystem easier to use. 
+
+
+* Flyweight pattern (S) 	
+
+Use sharing to support large numbers of similar objects efficiently. 
+
+
+* Marker pattern (S) 	
+
+Empty interface to associate metadata with a class. 
+
+
+* Proxy pattern (S) 	
+
+Provide a surrogate or placeholder for another object to control access to it. 
+
+
+* Active Object pattern (Co)
+
+Decouples method execution from method invocation that reside in their own thread of control. The goal 
+is to introduce concurrency, by using asynchronous method invocation and a scheduler for handling requests.
+
+
+* Balking pattern (Co)
+
+Balking's goal is to prevent an object from executing an action when it's in an invalid state — 
+it just "balks" and returns immediately instead of blocking or waiting.
+
+
+* Double-checked locking pattern (Co)	
+
+Reduce the overhead of acquiring a lock by first testing the locking criterion (the 'lock hint') in 
+an unsafe manner; only if that succeeds does the actual locking logic proceed.
+
+
+* Monitor object pattern (Co)
+
+An object whose methods are subject to mutual exclusion, thus preventing multiple objects from erroneously 
+trying to use it at the same time. 
+
+
+* Reactor pattern (Co) 	
+
+A reactor object provides an asynchronous interface to resources that must be handled synchronously. 
+
+
+* Thread pool pattern (Co) 	
+
+A number of threads are created to perform a number of tasks, which are usually organized in a queue. 
+Typically, there are many more tasks than threads. Can be considered a special case of the object pool 
+pattern.
+
+
+* Thread-specific storage pattern (Co) 	
+
+Static or "global" memory local to a thread. 
+
+
+
+
+M A V E N
+---------
+
+* What is the current Maven version?
+
+Maven v3.9.x, 
+
+
+* What are the dependency scopes in Maven?
+
+- compile: This is the default dependency scope in Maven. The compile level dependencies are available 
+in all classpaths of a project. These dependencies are also propagated to dependent projects.
+- provided: This scope is similar to compile. But in this scope we expect the JDK or a container to 
+provide the dependency at runtime. This scope is only available on the compilation and test classpath, 
+and is not transitive.
+- runtime: The dependency in this scope is not required for compilation. It is required for execution. 
+It is available in the runtime and test classpaths. It is not present in the compile classpath.
+- test: This scope is used for dependencies that are required for test compilation and execution phases. 
+This scope is not transitive.
+- system: This scope is same as provided scope, except that you have to provide the JAR that contains 
+it explicitly. In this case, he artifact is always available. There is no need to look it up in a repository.
+- import: This scope is only used on a dependency of type pom in the <dependencyManagement> section. 
+In this case, the specified POM has to be replaced with the dependencies in that POM's <dependencyManagement> 
+section. 
+
+
+* What are excluded dependencies in Maven?
+
+Let say a project A depends on project B, and project B depends on project C. The developers of project 
+A can explicitly exclude project C as a dependency. We can use the <exclusion> element to exclude it.
+
+
+* What is the format of fully qualified artifact name of a Maven project?
+
+<groupId>:<artifactId>:<version>
+
+
+* Differences between dependencyManagement and dependencies in Maven
+
+Artifacts specified in the <dependencies> section will always be included as a dependency of the child 
+module(s). Artifacts specified in the <dependencyManagement> section, will only be included in the child 
+module if they were also specified in the <dependencies> section of the child module itself. Why is 
+it good? Because you specify the version and/or scope in the parent, and you can leave them 
+out when specifying the dependencies in the child POM. This can help you use unified versions for dependencies 
+for child modules, without specifying the version in each child module.
+
+
+* Some common Maven plugins
+
+- maven-compiler-plugin compiles your Java code from the standard location Maven specifies
+- maven-surefire-plugin is the default plugin for running unit tests. 
+- maven-jar-plugin creates a .jar file from the compiled project classes and resources.
+- maven-failsafe-plugin is designed to run integration tests.
+- maven-checkstyle-plugin runs checkstyle code inspections.
+- maven-antrun-plugin runs Ant tasks.
+- spring-boot-maven-plugin collects all the jars on the classpath and builds a single, runnable "über-jar".
+
+
+
+
+M I C R O S E R V I C E S
+-------------------------
+
+* What is microservice architecture?
+
+Microservice architecture is an architectural style that structures an application as a collection of 
+services that are independently deployable, loosely coupled, organized around business capabilities, 
+owned by a small team.
+
+
+* What are Decomposition Patterns?
+
+- Bulkhead pattern: Means isolating elements of an application into separate sections. If one fails, 
+the others can continue to function.
+- Decomposition by business pattern
+- Sidecar pattern: components of an application are positioned in a separate processor container, which 
+provides isolation and encapsulation.
+
+
+* What are Integration Patterns?
+
+- API Gateway pattern, Gateway routing pattern
+- Aggregator pattern: an aggregator can collect data from multiple services, apply the business logic, 
+and publish it as a REST endpoint.
+- Proxy pattern
+- Chained Microservices pattern: A single response is produced to a client’s request by a sequence of 
+service calls.
+
+
+* What are Database Patterns?
+
+- Database per service pattern
+- CQRS pattern: The command query responsibility segregation (CQRS) pattern can be useful if you have 
+a large application reading data from an event store. It separates read and update operations, which 
+can otherwise be difficult when processing all entities but only fetching a single one. 
+- Saga pattern: Saga is a microservices design option that allows developers to manage eCommerce transactions 
+across multiple microservices using a sequence of local transactions. Each of these is accompanied by 
+an event that will trigger the next stage. If one transaction fails, this approach can trigger a rollback 
+transaction to compensate for the failure. One of the biggest problems is how to work around transactions 
+that span multiple services. The saga pattern can help with this.
+- Event sourcing pattern: Using a messaging system.
+
+
+* What are Observability Patterns?
+
+- Log aggregation pattern
+- Performance metrics pattern 
+- Distributed tracing pattern
+- Health check pattern 
+
+
+* What are Cross cutting concerns Patterns?
+
+- Extrenal configuration pattern
+- Service discovery pattern
+- Circuit breaker pattern: The circuit breaker trips when the number of failures reaches a certain level, 
+and any subsequent calls to the breaker result in an error, a different service, or a default message 
+instead of the protected call being made.
+- Blue green deployment pattern: Running two identical production environments: blue and green. Green 
+is the existing live instance, and blue is the new version of the application. Only one of the environments 
+is live at any time, with the live environment serving all production traffic.
+
+
+
+
+S O L I D
+---------
+
+* What are the SOLID ideas?
+
+- The Single-responsibility principle: "There should never be more than one reason for a class to change."
+In other words, every class should have only one responsibility.
+- The Open–closed principle: "Software entities ... should be open for extension, but closed for modification."
+- The Liskov substitution principle: "Functions that use pointers or references to base classes must 
+be able to use objects of derived classes without knowing it."
+- The Interface segregation principle: "Clients should not be forced to depend upon interfaces that 
+they do not use."
+- The Dependency inversion principle: "Depend upon abstractions, [not] concretions." Ensures loosely 
+coupled components. 
+
+
+
+
+J P A
+-----
+
+
+
+
+
+
+K U B E R N E T E S 
+-------------------
+
+* What is Kubernetes?
+
+Kubernetes is an open-source container orchestration system for automating software deployment, scaling, 
+and management.
+
+
+* What is K8s Control plane?
+
+The Kubernetes master node handles the Kubernetes control plane of the cluster, managing its workload 
+and directing communication across the system. The Kubernetes control plane consists of various components, 
+each its own process, that can run both on a single master node or on multiple masters supporting 
+high-availability clusters.
+- etcd is a persistent, lightweight, distributed, key-value data store.
+- The API server serves the Kubernetes API using JSON over HTTP, which provides both the internal and 
+external interface to Kubernetes. The API server processes and validates REST requests and updates the 
+state of the API objects in etcd.
+- The scheduler is the extensible component that selects on which node an unscheduled pod (the basic 
+entity managed by the scheduler) runs, based on resource availability. The scheduler tracks resource 
+use on each node.
+- A controller is a reconciliation loop that drives the actual cluster state toward the desired state, 
+communicating with the API server to create, update, and delete the resources it manages.
+- The controller manager is a process that manages a set of core Kubernetes controllers.
+
+
+* What are K8s Worker Nodes?
+
+A worker is a machine where containers (workloads) are deployed. Every node in the cluster must run 
+a container runtime such as containerd, as well as the below-mentioned components, for communication 
+with the primary for network configuration of these containers.
+- Kubelet is responsible for the running state of each node, ensuring that all containers on the node 
+are healthy. It takes care of starting, stopping, and maintaining application containers organized into 
+pods as directed by the control plane. Kubelet monitors the state of a pod, and if not in the desired 
+state, the pod re-deploys to the same node. 
+- Kube-proxy is an implementation of a network proxy and a load balancer, and it supports the service 
+abstraction along with other networking operation. It is responsible for routing traffic to the appropriate 
+container based on IP and port number of the incoming request.
+- A container resides inside a pod. The container is the lowest level of a micro-service, which holds 
+the running application, libraries, and their dependencies. Containers can be exposed to the world through 
+an external IP address. 
+
+
+* What are K8s Namespaces?
+
+In Kubernetes, namespaces are utilized to segregate the resources it handles into distinct and non-intersecting 
+collections. They are intended for use in environments with many users spread across multiple teams, 
+or projects, or even separating environments.
+
+
+* What are K8s Pods?
+
+The basic scheduling unit in Kubernetes is a pod, which consists of one or more containers that are 
+guaranteed to be co-located on the same node. Each pod in Kubernetes is assigned a unique IP address 
+within the cluster, allowing applications to use ports without the risk of conflict. Within the pod, 
+all containers can reference each other. A volume, such as a local disk directory or a network disk, 
+can be defined within a pod and made accessible to the containers residing in it. Pods can be managed 
+manually through the Kubernetes API, or their management can be delegated to a controller.
+- DaemonSets: In certain scenarios, it may be necessary to deploy a pod on every node in the cluster. 
+This specific type of pod scheduling can be achieved by utilizing DaemonSets.
+- ReplicaSets: A ReplicaSet's purpose is to maintain a stable set of replica pods running at any given 
+time. The ReplicaSets can also be said to be a grouping mechanism that lets Kubernetes maintain the 
+number of instances that have been declared for a given pod. 
+
+
+* What are K8s Services?
+
+A Kubernetes service is a set of pods that work together, such as one tier of a multi-tier application. 
+The set of pods that constitute a service are defined by a label selector.[35] Kubernetes provides two 
+modes of service discovery, using environmental variables or using Kubernetes DNS.[55] Service discovery 
+assigns a stable IP address and DNS name to the service, and load balances traffic in a round-robin 
+manner to network connections of that IP address among the pods matching the selector (even as failures 
+cause the pods to move from machine to machine). By default a service is exposed inside a cluster 
+(e.g., back end pods might be grouped into a service, with requests from the front-end pods load-balanced 
+among them), but a service can also be exposed outside a cluster (e.g., for clients to reach front-end 
+pods).
+
+
+* What are K8s Volumes?
+
+A Kubernetes Volume provides persistent storage that exists for the lifetime of the pod itself. This 
+storage can also be used as shared disk space for containers within the pod. Volumes are mounted at 
+specific mount points within the container, which are defined by the pod configuration, and cannot mount 
+onto other volumes or link to other volumes. The same volume can be mounted at different points in the 
+file system tree by different containers.
+
+
+* What are K8s ConfigMaps and secrets?
+
+The data from configmaps and secrets will be made available to every single instance of the application 
+to which these objects have been bound via the deployment. A secret and/or a configmap is sent to a 
+node only if a pod on that node requires it. The data is accessible to the pod through one of two ways: 
+as environment variables (which will be created by Kubernetes when the pod is started); available on 
+the container file system that is visible only from within the pod. The data itself is stored on the 
+master which is a highly secured machine. 
+
+
+* What are K8s StatefulSets?
+
+StatefulSets are controllers (see above) that enforce the properties of uniqueness and ordering amongst 
+instances of a pod and can be used to run stateful applications.
+
+
+* What are K8s Replication controllers and deployments?
+
+- A ReplicaSet declares the number of instances of a pod that is needed, and a Replication Controller 
+manages the system so that the number of healthy pods that are running matches the number of pods declared 
+in the ReplicaSet (determined by evaluating its selector).
+- Deployments are a higher-level management mechanism for ReplicaSets. While the Replication Controller 
+manages the scale of the ReplicaSet, Deployments will manage what happens to the ReplicaSet – whether 
+an update has to be rolled out, or rolled back, etc. 
+
+
+* What are K8s Labels and selectors?
+
+Kubernetes enables clients (users or internal components) to attach keys called "labels" to any API 
+object in the system, such as pods and nodes. Correspondingly, "label selectors" are queries against 
+labels that resolve to matching objects.
+
+
+* What is Helm?
+
+Helm is a package manager that helps developers easily manage and deploy applications onto the Kubernetes 
+cluster. Helm uses a packaging format called charts. A chart is a collection of files that describe 
+a related set of Kubernetes resources. A single chart might be used to deploy something simple, like 
+a memcached pod, or something complex, like a full web app stack with HTTP servers, databases, caches, 
+and so on. For example, Helm + ArgoCD is used for deployment into OpenShift.
+
+
+
+
+G I T
+-----
+
+* What is a git ref?
+
+A ref is an indirect way of referring to a commit. You can think of it as a user-friendly alias for 
+a commit hash. This is Git’s internal mechanism of representing branches and tags.
+
+
+* What is git fetch?
+
+The git fetch command downloads commits, files, and refs from a remote repository into your local repo. 
+
+
+* What is git merge?
+
+Git merge will combine multiple sequences of commits into one unified history. In the most frequent 
+use cases, git merge is used to combine two branches. git merge takes two commit pointers, usually the 
+branch tips, and will find a common base commit between them. Once Git finds a common base commit it 
+will create a new "merge commit" that combines the changes of each queued merge commit sequence.
+
+
+* What is git rebase?
+
+Rebasing is the process of moving or combining a sequence of commits to a new base commit. From a content 
+perspective, rebasing is changing the base of your branch from one commit to another making it appear 
+as if you'd created your branch from a different commit.
+
+
+* What is the difference between git rebase and git merge?
+
+When we merge our feature branch onto the top of the master branch, a new single commit is created in 
+master branch having all the changes made in the feature branch across multiple commits. This new commit 
+is referred to as a merge commit. git rebase will simply take each commit in the feature branch and 
+re-apply it onto the top of the master branch. The commits created on the master branch are entirely 
+new commits with new SHA’s. The changeset within each of these commits, however, remain the same as 
+in its corresponding commit in the feature branch.
+
+
+* What is git pull?
+
+git pull fetches (git fetch) the new commits and merges (git merge) these into your local branch.
+
+
+
+
+K A F K A
+---------
+
+* What is Apache Kafka?
+
+Apache Kafka is a software platform which is based on a distributed streaming process. It is a publish-subscribe 
+messaging system which let exchanging of data between applications, servers, and processors as well. 
+A streaming process is the processing of data in parallelly connected systems. This process allows different 
+applications to limit the parallel execution of the data, where one record executes without waiting 
+for the output of the previous record. Therefore, a distributed streaming platform enables the user 
+to simplify the task of the streaming process and parallel execution. Therefore, a streaming platform 
+in Kafka has the following key capabilities:
+- As soon as the streams of records occur, it processes it.
+- It works similar to an enterprise messaging system where it publishes and subscribes streams of records.
+- It stores the streams of records in a fault-tolerant durable way.
+Kafka exposes the following APIs:
+- Producer API: This API allows/permits an application to publish streams of records to one or more 
+topics. (discussed in later section)
+- Consumer API: This API allows an application to subscribe one or more topics and process the stream 
+of records produced to them.
+- Streams API: This API allows an application to effectively transform the input streams to the output 
+streams. It permits an application to act as a stream processor which consumes an input stream from 
+one or more topics, and produce an output stream to one or more output topics.
+- Connector API: This API executes the reusable producer and consumer APIs with the existing data systems 
+or applications.
+
+
+* What are Kafka topics, partitions and brokers?
+
+- Topics: In Kafka, the word topic refers to a category or a common name used to store and publish a 
+particular stream of data. In Kafka, we can create n number of topics as we want. It is identified by 
+its name, which depends on the user's choice. A producer publishes data to the topics, and a consumer 
+reads that data from the topic by subscribing it.
+
+- Partitions: A topic is split into several parts which are known as the partitions of the topic. These 
+partitions are separated in an order. The data content gets stored in the partitions within the topic. 
+Therefore, while creating a topic, we need to specify the number of partitions(the number is arbitrary 
+and can be changed later). Each message gets stored into partitions with an incremental id known as 
+its Offset value. The order of the offset value is guaranteed within the partition only and not across 
+the partition. The offsets for a partition are infinite. 
+
+- Brokers: A Kafka cluster is comprised of one or more servers which are known as brokers or Kafka brokers. 
+A broker is a container that holds several topics with their multiple partitions. The brokers in the 
+cluster are identified by an integer id only.  Although a broker does not contain whole data, but each 
+broker in the cluster knows about all other brokers, partitions as well as topics.
+
+
+* What is Kafka topic replication?
+
+Apache Kafka enables a feature of replication to secure data loss even when a broker fails down. To 
+do so, a replication factor is created for the topics contained in any particular broker. A replication 
+factor is the number of copies of data over multiple brokers. The replication factor value should be 
+greater than 1 always (between 2 or 3). This helps to store a replica of the data in another broker 
+from where the user can access it. Kafka chooses one of the broker's partition as a leader, and the rest 
+of them becomes its followers. The followers (brokers) will be allowed to synchronize the data. But, 
+in the presence of a leader, none of the followers is allowed to serve the client's request. These replicas 
+are known as ISR(in-sync-replica). So, Apache Kafka offers multiple ISR (in-sync-replica) for the data.
+
+
+* What are Kafka Producers?
+
+A producer is the one which publishes or writes data to the topics within different partitions. A producer 
+uses following strategies to write data to the cluster: Message Keys and Acknowledgments.
+- Message Keys: Apache Kafka enables the concept of the key to send the messages in a specific order. 
+The key enables the producer with two choices, i.e., either to send data to each partition (automatically) 
+or send data to a specific partition only. Sending data to some specific partitions is possible with 
+the message keys. If the producers apply key over the data, that data will always be sent to the same 
+partition always. But, if the producer does not apply the key while writing the data, it will be sent 
+in a round-robin manner. This process is called load balancing. 
+- Acknowledgment: In order to write data to the Kafka cluster, the producer has another choice of acknowledgment. 
+It means the producer can get a confirmation of its data writes by receiving the following acknowledgments:
+  - acks=0: This means that the producer sends the data to the broker but does not wait for the acknowledgement. 
+  - acks=1: This means that the producer will wait for the leader's acknowledgement. 
+  - acks=all: Here, the acknowledgment is done by both the leader and its followers. 
+
+
+* What are Consumer and Consumer Groups?
+
+A consumer is the one that consumes or reads data from the Kafka cluster via a topic. A consumer also 
+knows that from which broker, it should read the data. The consumer reads the data within each partition 
+in an orderly manner. It means that the consumer is not supposed to read data from offset 1 before reading 
+from offset 0. Also, a consumer can easily read data from multiple brokers at the same time.
+- Consumer Groups: A consumer group is a group of multiple consumers. Each consumer present in a group 
+reads data directly from the exclusive partitions.Consumers within a group automatically use a 'GroupCoordinator' 
+and one 'ConsumerCoordinator', which assigns a consumer to a partition. 
+- Consumer Offsets: Apache Kafka provides a convenient feature to store an offset value for a consumer 
+group. It stores an offset value to know at which partition, the consumer group is reading the data. 
+As soon as a consumer in a group reads data, Kafka automatically commits the offsets. These offsets 
+are committed live in a topic known as __consumer_offsets. Offsets can be committed in thre ways:
+  - At most once: Here, the offsets are committed as soon as the consumer receives the message. But 
+  in case of incorrect processing, the message will be lost, and the consumer will not be able to read 
+  further. Therefore, this semantic is the least preferred one.
+  - At least once: Here, the offsets are committed after the message has been processed. If the processing 
+  goes wrong, then the message will be read again by the consumer. Therefore, this is usually preferred 
+  to use. Because a consumer can read the message twice, it results in duplicate processing of the messages. 
+  Thus, it needs a system to be an idempotent system.
+  - Exactly once: Here, the offsets can be achieved for Kafka to Kafka workflow only using the Kafka 
+  Streams API. For achieving offset for Kafka to the external system, we need to use an idempotent consumer.
+
+
+* What are some important Java classes of the Spring Kafka API?
+
+KafkaAdmin, NewTopic, ProducerFactory, Prodcuer, KafkaTemplate, ConsumerFactory, KafkaListenerContainerFactory, 
+@KafkaListener, @EnableKafka.
+
+
+
+
+R E S T
+-------
+
+* What is the Uniform interface principle?
+
+One must decide APIs interface for resources inside the system which are exposed to API consumers. A 
+resource in the system should have only one logical URI, and that should provide a way to fetch related 
+or additional data. Any single resource should not be too large and contain each and everything in its 
+representation. Whenever relevant, a resource should contain links pointing to relative URIs to fetch 
+related information.Also, the resource representations across the system should follow specific guidelines 
+such as naming conventions, link formats, or data format (XML or/and JSON). All resources should be 
+accessible through a common approach such as HTTP GET and similarly modified using a consistent approach.
+
+
+* What is the Client–server principle?
+
+This constraint essentially means that client applications and server applications must be able to evolve 
+separately without any dependency on each other. A client should know only resource URIs, and that’s 
+all. Servers and clients may also be replaced and developed independently, as long as the interface 
+between them is not altered.
+
+
+* What is the Stateless principle?
+
+Make all client-server interactions stateless. The server will not store anything about the latest HTTP 
+request the client made. It will treat every request as new. No session, no history. No client context 
+shall be stored on the server between requests. The client is responsible for managing the state of 
+the application.
+
+
+* What is the Cacheable principle?
+
+In REST, caching shall be applied to resources when applicable, and then these resources must declare 
+themselves cacheable. Caching can be implemented on the server or client-side.
+
+
+* What is the Layered system principle?
+
+It means that you deploy the APIs on server A, and store data on server B and authenticate requests 
+in Server C, for example. A client cannot ordinarily tell whether it is connected directly to the end 
+server or an intermediary along the way.
+
+
+
+
+D O C K E R
+-----------
+
+* Can you tell something about docker containers?
+
+Docker containers consist of applications and all their dependencies. They share the kernel and system 
+resources with other containers and run as isolated systems in the host operating system. The main aim 
+of docker containers is to get rid of the infrastructure dependency while deploying and running applications. 
+This means that any containerized application can run on any platform irrespective of the infrastructure 
+being used beneath.     
+
+
+* What are docker images?
+
+They are executable packages (bundled with application code & dependencies, software packages, etc.) 
+for the purpose of creating containers. Docker images can be deployed to any docker environment and 
+the containers can be spun up there to run the application.
+
+
+* What is a DockerFile?
+
+It is a text file that has all commands which need to be run for building a given image.
+
+
+* Can you tell what is the functionality of a hypervisor?
+
+A hypervisor is a software that makes virtualization happen because of which is sometimes referred to 
+as the Virtual Machine Monitor. This divides the resources of the host system and allocates them to 
+each guest environment installed. Hypervisors are of 2 types: Native Hypervisor: This type runs directly 
+on the underlying host system which also ensures direct access to the host hardware which is why it 
+does not require base OS. Hosted Hypervisor: This type makes use of the underlying host operating system 
+which has the existing OS installed.
+
+ 
+* What is docker image registry?
+
+A Docker image registry, is an area where the docker images are stored. Instead of 
+converting the applications to containers each and every time, a developer can directly use the images 
+stored in the registry. This image registry can either be public or private and Docker hub is the most 
+popular and famous public registry available. The most famous public registries are Docker Hub and Docker Cloud.
+
+
+* How many Docker components are there?
+
+- Docker Client: This component performs “build” and “run” operations for the purpose of opening communication 
+with the docker host.
+- Docker Host: This component has the main docker daemon and hosts containers and their associated images. 
+The daemon establishes a connection with the docker registry.
+- Docker Registry: This component stores the docker images. There can be a public registry or a private 
+one. The most famous public registries are Docker Hub and Docker Cloud.
+
+
+
+
+O A U T H 2
+-----------
+
+* What is OAuth 2?
+
+OAuth (Open Authorization) is a simple way to publish and interact with protected data. It is an open 
+standard for token-based authentication and authorization on the Internet. It allows an end user's account 
+information to be used by third-party services, such as Facebook, without exposing the user's password.
+
+
+* What are the advantages of OAuth 2?
+
+- OAuth 2 flexible protocol relies on SSL to ensure data between the web server and browsers remain 
+private. SSL uses cryptography industry protocols to keep data safe.
+- OAuth 2 uses tokenization to give limited access to the user's data. For example, instead of storing 
+credit card information on Amazon's web site, the credit card number, security code and consumer name 
+are each given "token" IDs. The tokens are given to the merchant, not the actual data.
+- OAuth 2 is easy to implement and provides strong authentication. In addition to the two-factor authentication, 
+tokens can be revoked if necessary (ie, suspicious activity).
+- OAuth 2 uses single sign on.
+
+
+* What are the different types of OAuth 2 Grants?
+
+In OAuth 2.0, the term "grant type" refers to the way an application gets an access token. The OAuth 
+specification describes five grants for acquiring an access token: Authorization code grant, Implicit 
+grant, Resource owner credentials grant, Client credentials grant, Refresh token grant.
+
+
+* What is Authorization code grant?
+
+The authorization code grant is used when an application exchanges an authorization code for an access 
+token. After the user returns to the application via the redirect URL, the application will get the 
+authorization code from the URL and use it to request an access token. This request will be made to 
+the token endpoint.
+
+
+* What is Implicit grant?
+
+It is used to grant an access token to integrations that are not able to store sensitive data on a secure 
+server. In the Implicit Grant flow, your integration requests an access token directly. It is not recommended 
+to use.
+
+
+* What is Resource owner credentials grant?
+
+ROPC is designed for obtaining access tokens directly in exchange for a username and password. For this 
+reason, it requires strong trust between the user and client application. ROPC is not recommended as 
+per the OAuth 2.0 best practices.
+
+
+* What is Client credentials grant?
+
+The Client Credentials grant type is used by clients to obtain an access token outside of the context 
+of a user. This is typically used by clients to access resources about themselves rather than to access 
+a user's resources. It is the least secure grant type. 
+
+
+* What is Refresh token grant?
+
+The Refresh Token grant type is used by clients to exchange a refresh token for an access token when 
+the access token has expired. This allows clients to continue to have a valid access token without further 
+interaction with the user.
+
+
+* Which open source tools are available for Oauth 2.0 based SSO?
+
+Keycloak is a modern application and service-oriented open source Identity and Access Management system. 
+Single-Sign-On (SSO), Identity Brokering and Social Login, User Federation, Client Adapters, an Admin 
+Console, and an Account Management Console are some of the features offered by Keycloak. It works with 
+a variety of protocols, including Oauth 2.0, SAML 2.0 and OpenID Connect. User credentials can also 
+be stored locally or via an LDAP or Kerberos backend. When a user logs in successfully with Keycloak, 
+they are given a token, which is saved as a cookie in the browser, and they are automatically sent back 
+to the service they were trying to access. This token usually includes a username as well as information 
+about the user's permissions. 
+
+----------------------------
+
+For a Spring backend dev they will not ask you to list all 4 grant types by RFC number. They will ask the practical 20% you use every day.
+
+Prepare for these 7 questions - this is what I get asked as a Spring dev:
+
+1. OAuth2 vs OIDC?
+Your answer: "OAuth2 is authorization - can app X access resource Y. OIDC is authentication on top of OAuth2 - who is the user. OIDC gives you id_token. If scope contains openid, it's OIDC."
+
+2. What are the only 2 grant types you actually use in Spring?
+
+    Authorization Code + PKCE - User logs in via browser. Frontend -> Auth Server [Keycloak/Google] -> backend gets code -> exchanges for tokens. Used for oauth2-client.
+    Client Credentials - No user. Microservice-to-microservice. Service authenticates itself with client_id/secret and gets access_token. Used for oauth2-resource-server.
+
+You can say: "Implicit is deprecated, Password grant is anti-pattern, I would not use them."
+
+3. What is inside a JWT and how does Spring validate it?
+"Header.Payload.Signature. Payload has sub, iss, aud, exp, roles. Spring Resource Server validates signature with issuer's JWKS endpoint /.well-known/jwks.json, checks exp/aud, then converts scope or roles claim to GrantedAuthority for @PreAuthorize."
+
+4. oauth2-client vs oauth2-resource-server in Spring?
+"Client = my app has a login page, redirects to Keycloak, stores session. Resource Server = my API is stateless, expects Authorization: Bearer <JWT> header on each request and just validates it. In microservices, BFF is client, downstream services are resource servers."
+
+5. SSO - how does it work?
+"SSO is a result of OIDC. User logs in once to Keycloak, Keycloak creates SSO session with cookie. When user goes to second app using same Keycloak realm, Keycloak sees cookie and issues new tokens without login."
+
+6. Where do you store tokens? Scopes vs Roles?
+"Access token short-lived [5-15 min] in memory, refresh token in HttpOnly Secure cookie or secure storage. Frontend must not store tokens in localStorage. Scope = what the client can do [from auth server], Role/Authority = what the user can do inside my app [mapped in Spring]."
+
+7. How do you secure an endpoint?
+"@EnableMethodSecurity + @PreAuthorize("hasAuthority('ROLE_ADMIN')") or .requestMatchers("/api/admin/**").hasRole("ADMIN"). Roles come from JWT claim via JwtAuthenticationConverter."
+
+
+* TLS
+
+TLS runs on top of TCP and gives us confidentiality, integrity and authenticity.
+First TCP handshake, then TLS handshake: ClientHello -> ServerHello [chosen cipher, random + certificate]. 
+The client validates the server's X.509 certificate chain.
+Then we agree on a symmetric session key using asymmetric crypto. In modern TLS 1.2/1.3 this is ECDHE - 
+Ephemeral Diffie-Hellman: both sides generate a temporary key-pair and exchange only the public part, 
+both compute the same shared secret locally - the symmetric key itself is never sent over the wire. 
+The old RSA way was client generates a random secret and encrypts it with the server's public key from the certificate.
+From that shared secret we derive symmetric session keys, and from then on all application data is encrypted 
+symmetrically, typically AES-GCM, because symmetric is 1000x faster. Because we used ephemeral keys, 
+we get forward secrecy."[ciphers][random]
+
+
+
+
+
+D A T A B A S E   T H E O R Y
+-----------------------------
+
+* What are isolation levels?
+
+With a lock-based concurrency control DBMS implementation:
+- Serializable level requires read and write locks (acquired on selected data) to be released at the end of 
+the transaction. Also range-locks must be acquired when a SELECT query uses a ranged WHERE clause, especially 
+to avoid the phantom reads phenomenon. A serializable execution is defined to be an execution of the operations 
+of concurrently executing SQL-transactions that produces the same effect as some serial execution of those same 
+SQL-transactions. 
+- Repeatable reads: The DBMS keeps read and write locks (acquired on selected data) until the end of the transaction. However, range-locks are not managed, so phantom reads can occur. 
+Write skew is possible at this isolation level, which means that two writes are allowed to the same column(s) 
+in a table by two different writers (who have previously read the columns they are updating), resulting in 
+the column having data that is a mix of the two transactions.
+- Read committed level guarantees that any data read is committed at the moment it is read. It restricts 
+the reader from seeing any intermediate, uncommitted, 'dirty' read. It makes no promise whatsoever that if the 
+transaction re-issues the read, it will find the same data; ie. data is free to change after it is read.
+- Read uncommitted level allows dirty reads which means that one transaction may see not-yet-committed 
+changes made by other transactions. 
+
+
+* What is ACID?
+
+- Atomicity guarantees that each transaction is treated as a single "unit", which either succeeds completely 
+or fails completely.
+- Consistency ensures that a transaction can only bring the database from one consistent state to another, 
+preserving database invariants: any data written to the database must be valid according to all defined 
+rules, including constraints, cascades, triggers, and any combination thereof.
+- Isolation ensures that concurrent execution of transactions leaves the database in the same state 
+that would have been obtained if the transactions were executed sequentially.
+- Durability guarantees that once a transaction has been committed, it will remain committed even in 
+the case of a system failure.
+
+
+* What is CAP?
+
+The CAP theorem states that any distributed data store can provide only two of the following three guarantees: 
+- Consistency: Every read receives the most recent write or an error. 
+- Availability: Every request  receives a (non-error) response, without the guarantee that it contains 
+the most recent write. 
+- Partition tolerance: The system continues to operate despite an arbitrary number of messages being 
+dropped (or delayed) by the network between nodes.
+
+
+* What is big O notation?
+
+O(g) := { f : there exist positive constats c and n' such that 0 <= f(n) <= cg(n) for all n > n' }
+
+
+
+
+S P R I N G
+-----------
+
+
+
+
+S Q L
+-----
+
+* What is a right outer join?
+
+* What is a left outer join?
+
+* Show an aggregation example
+
+
+
+
+
+P O S T G R E S
+---------------
+
+* How to explain and optimize queries?
+
+
+
+* Why and how to partition tables?
+
+Partitioning refers to splitting what is logically one large table into smaller physical pieces. Partitioning 
+can provide several benefits. Query performance can be improved dramatically in certain situations. 
+When queries or updates access a large percentage of a single partition, performance can be improved 
+by using a sequential scan of that partition instead of using an index, which would require random-access 
+reads scattered across the whole table. Bulk loads and deletes can be accomplished by adding or removing 
+partitions. Seldom-used data can be migrated to cheaper and slower storage media.
+
+CREATE TABLE measurement (city_id int, logdate date, peaktemp int, unitsales int) PARTITION BY RANGE (logdate);
+CREATE TABLE measurement_y2006m02 PARTITION OF measurement FOR VALUES FROM ('2006-02-01') TO ('2006-03-01');
+
+
+
+
+J P A
+-----
+
+
+
+
+

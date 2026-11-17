@@ -1,0 +1,7 @@
+Maven
+Maven archetypes
+maven archetypes
+Archetypes are project templates / starter kits.
+<code>mvn archetype:generate</code> asks you a few questions and generates a whole project skeleton 
+like folders, pom.xml, sample classes. Examples are <code>maven-archetype-quickstart, spring-boot-starter</code>. 
+It's the how to start.

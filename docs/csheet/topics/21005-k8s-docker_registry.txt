@@ -1,0 +1,7 @@
+K8s
+Docker image registry
+registry
+A Docker image registry, is an area where the docker images are stored. Instead of 
+converting the applications to containers each and every time, a developer can directly use the images 
+stored in the registry. This image registry can either be public or private and Docker hub is the most 
+popular and famous public registry available. The most famous public registries are Docker Hub and Docker Cloud.

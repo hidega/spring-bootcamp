@@ -6,3 +6,6 @@ the others can continue to function.<br/>
 <i>Decomposition by business</i> pattern<br/>
 <i>Sidecar pattern</i> components of an application are positioned in a separate processor container, which 
 provides isolation and encapsulation.
+<i>CQRS</i> (Command Query Responsibility Segregation) is a software architecture pattern that 
+separates read and write operations into distinct models.
+

@@ -1,0 +1,7 @@
+K8s
+Terraform
+terraform
+Terraform is for provisioning the infrastructure the microservice runs on. 
+Terraform deploys Kubernetes itself and the cloud services around it.<br/>
+For example, it created the OpenShift cluster itself on-prem / AWS / Azure.
+It created the Postgres, Kafka, Redis, Harbor registry, and the namespaces, quotas, service accounts
