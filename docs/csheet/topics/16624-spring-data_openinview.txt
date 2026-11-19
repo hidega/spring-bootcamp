@@ -1,0 +1,9 @@
+Spring
+Open-in-view antipattern
+openinview
+By default, Spring Boot sets <code>spring.jpa.open-in-view=true</code>, which keeps the Hibernate persistence
+ context—and often a pooled JDBC connection—open until the HTTP response is completely serialized. 
+While it masks <code>LazyInitializationExceptions</code>, it hurts scalability under load by holding onto HikariCP 
+connections during non-DB work (like external HTTP calls or JSON serialization) and hides accidental N+1 queries
+in the web layer. In production microservices, we set <code>spring.jpa.open-in-view=false</code> and ensure all required associations 
+are explicitly fetched via <code>JOIN FETCH</code>, <code>@EntityGraph</code>, or DTO projections inside <code>@Transactional</code> service methods.

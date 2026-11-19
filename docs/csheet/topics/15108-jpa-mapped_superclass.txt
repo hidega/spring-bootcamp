@@ -1,0 +1,24 @@
+JPA
+Mapped superclass
+mappedsuperclass
+<pre>
+@MappedSuperclass // versus @Inherited
+@EntityListeners(AuditingEntityListener.class)
+public abstract class AbstractBaseEntity {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @CreatedDate
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
+
+  @LastModifiedDate
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt; 
+}
+
+@Entity 
+public class Employee extends AbstractBaseEntity {
+  ...
+} </pre>

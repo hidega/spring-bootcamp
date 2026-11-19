@@ -1,8 +1,4 @@
 @Entity
-@Inheritance(strategy=InheritanceType.SINGLE_TABLE) // default
-@DiscriminatorColumn(name="EMP_TYPE")
-//@Inheritance(strategy=InheritanceType.JOINED) // @DiscriminatorColumn van
-//@Inheritance(strategy=InheritanceType.TABLE_PER_CLASS)
 @Access(AccessType.FIELD)
 @Table(name="employees")
 @EntityListeners(AuditingEntityListener.class)
@@ -46,6 +42,7 @@ public class Employee extends AbstractBaseEntity {
   private List<Project> projects;
 
   @Convert(converter = StringListConverter.class)
+  @Column(name="TAGS", length = 1000) // varchar(1000)
   private List<String> tags;
 
   @OneToOne
@@ -102,7 +99,7 @@ public class StringListConverter implements AttributeConverter<List<String>, Str
 }
 
 
-@MappedSuperclass
+@MappedSuperclass // versus @Inherited
 @EntityListeners(AuditingEntityListener.class)
 public abstract class AbstractBaseEntity {
   @Id
@@ -138,7 +135,6 @@ public abstract class AbstractBaseEntity {
 )
 @Entity
 public class Post {
-
     @OneToMany(mappedBy = "post")
     private List<Comment> comments = new ArrayList<>();
     //...
@@ -146,6 +142,10 @@ public class Post {
 
 @Entity
 @Table(name="CONTRACT_EMP")
+@Inheritance(strategy=InheritanceType.SINGLE_TABLE) // default
+@DiscriminatorColumn(name="EMP_TYPE")
+//@Inheritance(strategy=InheritanceType.JOINED) // @DiscriminatorColumn van
+//@Inheritance(strategy=InheritanceType.TABLE_PER_CLASS)
 @DiscriminatorValue("1")
 public class ContractEmployee extends Employee { ... }
 

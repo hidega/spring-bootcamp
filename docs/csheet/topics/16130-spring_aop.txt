@@ -1,0 +1,11 @@
+Spring
+Aspect Oriented Programming Concepts
+aspect aop joinpoint advice pointcut introduction
+<i>Aspect</i> is a modularization of a concern that cuts across multiple classes. In Spring AOP, aspects can be implemented using regular classes annotated with @Aspect.<br/>
+<i>Join point</i> is a point during the execution of a program, such as the execution of a method or the handling of an exception.<br/>
+<i>Advice</i> is an action taken by an aspect at a particular join point. The Spring framework model an advice as an interceptor.<br/>
+<i>Pointcut</i> is a predicate that matches join points. Advice is associated with a pointcut expression and runs at any join point matched by the pointcut.<br/>
+<i>Introduction</i> means that Spring AOP allows you to introduce new interfaces (and a corresponding implementation) to any advised object.<br/>
+<i>Target object</i> is an object being advised by one or more aspects. Since Spring AOP is implemented using runtime proxies, this object will always be a proxied object.<br/>
+<i>AOP proxy</i> is an object created by the AOP framework in order to implement the aspect contracts.<br/>
+<i>Weaving</i> means linking aspects with other application types or objects to create an advised object. Spring AOP performs weaving at runtime.

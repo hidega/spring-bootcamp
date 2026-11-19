@@ -1,0 +1,15 @@
+JPA
+Criteria Query
+criteria
+<pre>
+public List&lt;Order&gt; findOrders(EntityManager em, @NotNull String status, @NotNull BigDecimal minTotal) {
+    CriteriaBuilder cb = em.getCriteriaBuilder(); // Obtain the CriteriaBuilder factory from the EntityManager
+    CriteriaQuery&lt;Order&gt; cq = cb.createQuery(Order.class); // Define the query and specify its return type
+    Root&lt;Order&gt; order = cq.from(Order.class); // Set the FROM clause (the root entity to query)
+    List&lt;Predicate&gt; predicates = new ArrayList&lt;&gt;(); // Dynamically build WHERE conditions (Predicates)  
+    predicates.add(cb.equal(order.get("status"), status)); 
+    predicates.add(cb.greaterThanOrEqualTo(order.get("total"), minTotal)); 
+    // Assemble SELECT, WHERE, and ORDER BY clauses, then execute as a TypedQuery
+    cq.select(order).where(predicates.toArray(new Predicate[0])).orderBy(cb.desc(order.get("createdAt")));
+    return em.createQuery(cq).getResultList();
+}</pre>

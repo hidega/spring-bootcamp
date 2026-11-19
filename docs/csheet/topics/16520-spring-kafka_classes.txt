@@ -1,0 +1,7 @@
+Spring
+Important Kafka classes
+enablekafka kafkatemplate kafkalistener
+<pre>KafkaAdmin, NewTopic, ProducerFactory, Prodcuer, KafkaTemplate, 
+ConsumerFactory, KafkaListenerContainerFactory, 
+@KafkaListener, @EnableKafka.</pre>
+

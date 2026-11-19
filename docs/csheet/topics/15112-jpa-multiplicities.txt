@@ -1,0 +1,36 @@
+JPA
+Multiplicities
+onetoone onetomany manytomany manytomany
+<pre>
+@Entity 
+public class Employee {
+  @ManyToOne
+  @JoinColumn(name="DEPT_ID", orphanRemoval=true, cascade=CascadeType.PERSIST, CascadeType.REMOVE) // MERGE, DETACH, REFRESH
+  private Department department;
+
+  @ManyToMany
+  @JoinTable(name="EMP_PROJ", joinColumns=@JoinColumn(name="EMP_ID"), inverseJoinColumns=@JoinColumn(name="PROJ_ID"))
+  private List<Project> projects; 
+
+  @OneToOne
+  @JoinColumn(name="PSPACE_ID")
+  private ParkingSpace parkingSpace;
+}
+ 
+@Entity
+public class Department {
+  @OneToMany(mappedBy="department")
+  private Collection<Employee> employees;
+}
+
+@Entity
+public class Project {
+  @ManyToMany(mappedBy="projects")
+  private List<Employee> employees; 
+}
+
+@Entity
+public class ParkingSpace {
+  @OneToOne(mappedBy="parkingSpace")
+  private Employee employee; 
+}</pre>

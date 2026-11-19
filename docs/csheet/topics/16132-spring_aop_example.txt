@@ -1,0 +1,19 @@
+Spring
+Aspect Oriented Programming Example
+aop 
+<pre>
+@Aspect
+@Component
+public class AuditAspect {
+    // INTRODUCTION: Adds a new interface (Auditable) + default implementation to target beans at runtime
+    @DeclareParents(value = "com.example.service.*+", defaultImpl = DefaultAuditable.class)
+    public static Auditable mixin;
+
+    // POINTCUT: Expression defining WHERE to intercept (all methods in the service package)
+    @Pointcut("execution(* com.example.service.*.*(..))")
+    public void serviceLayer() {}
+
+    // ADVICE (@Around): The action executed before and after the matched method
+    @Around("serviceLayer()")
+    public Object auditExecution(ProceedingJoinPoint joinPoint) throws Throwable { ... }
+}</pre>

@@ -1,0 +1,21 @@
+JPA
+Entity listeners
+entitylistener
+<pre>
+public class AuditTrailListener { 
+    @PreUpdate
+    @PreRemove
+    private void beforeAnyUpdate(User user) { ... }
+    
+    @PostPersist
+    @PostUpdate
+    @PostRemove
+    private void afterAnyUpdate(User user) { ... }
+    
+    @PostLoad
+    private void afterLoad(User user) { ... }
+}
+
+@EntityListeners(AuditTrailListener.class)
+@Entity
+public class User { ... }</pre>

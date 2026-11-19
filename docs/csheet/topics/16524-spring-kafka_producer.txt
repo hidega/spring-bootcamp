@@ -1,0 +1,13 @@
+Spring
+Kafka producer
+kafkaproducer
+<pre>
+@Service
+public class EventProducerService {
+  private final KafkaTemplate&lt;String, String&gt; kafkaTemplate;
+
+  public String trigger(String message) {
+    kafkaTemplate.send("messageTopic", message);
+    return "Hello, Your message has been published: " + message;
+  }
+}</pre>

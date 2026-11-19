@@ -1,0 +1,12 @@
+JPA
+Discriminator column and ID
+discriminator
+<pre>
+@Entity
+@Table(name="CONTRACT_EMP")
+@Inheritance(strategy=InheritanceType.SINGLE_TABLE) // default
+@DiscriminatorColumn(name="EMP_TYPE")
+//@Inheritance(strategy=InheritanceType.JOINED) // @DiscriminatorColumn van
+//@Inheritance(strategy=InheritanceType.TABLE_PER_CLASS)
+@DiscriminatorValue("1")
+public class ContractEmployee extends Employee { ... }</pre>

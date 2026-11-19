@@ -1,0 +1,15 @@
+NoSQL
+Kafka
+kafka consumer producer topic
+<i>Topics</i> : In Kafka, the word topic refers to a category or a common name used to store and publish a 
+particular stream of data. A topic is identified by its name. <br/>
+A <i>producer</i> publishes data to the topics, and a <i>consumer</i> reads that data from the topic by subscribing it.
+Each consumer in <i>consumer group</i> reads multiple different messages from the same topic.<br/>
+<i>Partitions</i> : A topic is split into several parts which are known as the partitions of the topic. These 
+partitions are separated in an order. The data content gets stored in the partitions within the topic. 
+ Each message gets stored into partitions with an incremental id known as its Offset value. <br/>
+<i>Brokers</i> : A Kafka cluster is comprised of one or more servers which are known as brokers or Kafka brokers. 
+A broker is a container that holds several topics with their multiple partitions.  
+Although a broker does not contain whole data, but each broker in the cluster knows 
+about all other brokers, partitions as well as topics.
+

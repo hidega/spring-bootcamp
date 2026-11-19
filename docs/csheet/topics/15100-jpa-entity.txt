@@ -1,0 +1,43 @@
+JPA
+Entity basics
+accesstype entity basic optimistic
+<pre>
+@Entity
+@Access(AccessType.FIELD)
+@Table(name="employees")
+@EntityListeners(AuditingEntityListener.class)
+public class Employee extends AbstractBaseEntity {
+  @Id 
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name="id")
+  private Long id;
+
+  @Enumerated(EnumType.STRING)
+  private EmployeeType type;
+
+  @Column(name = "rawTextData", columnDefinition = "TEXT")
+  private String rawTextData;
+
+  @Basic(fetch=FetchType.LAZY)
+  @Column(name="comment")
+  private String comments;
+
+  @JdbcTypeCode(SqlTypes.JSON)
+  @Column(name = "attributes", columnDefinition = "jsonb")
+  private Map<String, Object> attributes;
+
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
+
+  @Size(max=40)
+  @Column(name="SPEC_ID")
+  private String specId;
+
+  @Version 
+  @Column(name="VERSION")
+  private int version; // optimistic locking
+
+  @Access(AccessType.PROPERTY) 
+  @Column(name="PHONE")
+  public String getPhoneNumberForDb() { ... }
+}</pre>

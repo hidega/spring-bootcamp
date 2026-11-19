@@ -1,0 +1,17 @@
+JPA
+Embedded entity
+embedded
+<pre>
+@Entity 
+public class Employee {
+  @Embedded
+  @AttributeOverrides({ @AttributeOverride(name="zip", column=@Column(name="POSTAL_CODE")) })
+  @NotNull
+  private Address address;
+}
+
+@Embeddable
+public class Address { 
+  @Column(name="ZIP_CODE")
+  private String zip; 
+}</pre>

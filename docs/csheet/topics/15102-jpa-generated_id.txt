@@ -1,0 +1,20 @@
+JPA
+Generated ID
+generatedid
+<pre>
+@Entity 
+@Table(name="employees") 
+public class Employee extends AbstractBaseEntity {
+  @Id 
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  //----------
+  // @GeneratedValue(strategy=GenerationType.AUTO)
+  //----------
+  // @TableGenerator(name="Emp_Gen" table="ID_GEN", pkColumnName="GEN_NAME", valueColumnName="GEN_VAL")
+  // @GeneratedValue(generator="Emp_Gen") 
+  //----------
+  // @SequenceGenerator(name="Emp_Gen", sequenceName="Emp_Seq")
+  // @GeneratedValue(generator="Emp_Gen")
+  @Column(name="id")
+  private Long id;
+}</pre>

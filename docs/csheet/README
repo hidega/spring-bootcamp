@@ -15,7 +15,7 @@ Topics by prefix
     aggregation with group by having, joins, cascade actions, CTE, grouping function example,
     window functions
 
-15. JPA [3]
+15. JPA [+]
     persistence unit and context, transactions, ORM and multiplicities, entity and lifecycle,
     entity manager and factory, persistence class, n plus one problem, JPQL, criteria queries,
     attribute converter, JSON mapping, table inheritance eg. SINGLE_TABLE,
@@ -54,7 +54,7 @@ Topics by prefix
 24. RDBMS [2]
     Postgres, MySQL, Oracle, H2, Flyway, Liquibase
 
-25. Non SQL [1]
+25. Non SQL [-]
     MongoDB, Redis, Elasticsearch
 
 26. Auxiliary Java frameworks [-]
