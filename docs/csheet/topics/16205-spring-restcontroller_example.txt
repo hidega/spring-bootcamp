@@ -1,0 +1,26 @@
+Spring
+REST controller example
+restcontroller controlleradvice exceptionhandler
+<pre>
+@RestController
+@RequestMapping("/v2/itemendpoint") // Assuming "servicex" is the server context-path or ingress/gateway prefix
+public class ItemController { 
+    public record CreateItemRequest(@NotBlank String name, @Positive int quantity) {}
+
+    public record ItemResponse(String param1, Integer param2, String name, int quantity, Instant createdAt) {}
+
+    @PostMapping("/{param1}")
+    @ResponseStatus(HttpStatus.CREATED) // Returns 201 Created (or use ResponseEntity&lt;ItemResponse&gt; for dynamic headers/status)
+    public ItemResponse createItem(@PathVariable String param1, @RequestParam(defaultValue = "1") Integer param2, 
+                                   @Valid @RequestBody CreateItemRequest request) {
+        return new ItemResponse(param1, param2,  request.name(), request.quantity(), Instant.now());
+    }
+}
+
+@RestControllerAdvice
+public class MyGlobalExceptionHandler {
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(CustomException1.class)
+    public void handleException() { ... }
+}
+</pre>

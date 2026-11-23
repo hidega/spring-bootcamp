@@ -1,0 +1,14 @@
+Spring
+Important Spring Security classes
+security securityfilterchain securitycontextholder httpsecurity grantedauthority
+<code>SecurityFilterChain</code> : Configures URL authorization rules, CSRF, session management, CORS, and OAuth2/JWT login or resource server filters, etc. <br/>
+<code>HttpSecurity</code> : The builder passed into your <code>SecurityFilterChain @Bean</code> method to assemble the ordered chain of servlet filters (<code>UsernamePasswordAuthenticationFilter, BearerTokenAuthenticationFilter, AuthorizationFilter</code>, etc.).<br/>
+<code>AuthorizationManager</code> : Evaluates whether an <code>Authentication</code> is permitted to access a specific HTTP request or method invocation.<br/>
+<code>PasswordEncoder</code> : Interface for one-way cryptographic password hashing and verification (encode(), matches()).<br/>
+<code>UserDetailsService, UserDetails</code> : Core contract for loading user-specific identity data (username, hashed password, authorities) during username/password authentication.<br/>
+<code>JwtAuthenticationConverter</code> : Converts a validated Jwt token into a Spring <code>AbstractAuthenticationToken</code>, mapping custom JWT claims into <code>GrantedAuthority</code> objects, with OIDC support.<br/>
+<code>SecurityContextHolder</code> : Uses a <code>ThreadLocal</code> (or inheritable/scoped strategy) to store the <code>SecurityContext</code> for the currently executing request thread.<br/>
+<code>SecurityContext</code> : Container holding the current Authentication object.<br/>
+<code>Authentication</code> : Represents the active user or client principal after authentication, exposing <code>getPrincipal(), getCredentials(), getAuthorities(), isAuthenticated()</code>.  <br/>
+<code>GrantedAuthority</code> : Represents a permission or role granted to the principal. 
+

@@ -1,0 +1,32 @@
+Spring
+HttpExchange
+httpExchange
+<pre>
+@HttpExchange("/api/v1/orders")
+public interface OrderClient {
+    @GetExchange("/{id}")
+    OrderDto getOrderById(@PathVariable String id);
+
+    @PostExchange
+    OrderDto createOrder(@RequestBody CreateOrderRequest request);
+}
+
+@Configuration
+public class HttpClientConfig {
+    @Bean
+    public OrderClient orderClient(RestClient.Builder builder) {
+        RestClient restClient = builder.baseUrl("http://order-service:8080")
+            .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE).build();
+        RestClientAdapter adapter = RestClientAdapter.create(restClient);
+        return HttpServiceProxyFactory.builderFor(adapter).build().createClient(OrderClient.class);
+    }
+}
+
+@Service
+public class CheckoutService {
+    private final OrderClient orderClient;
+
+    public OrderDto checkout(CreateOrderRequest request) {
+        return orderClient.createOrder(request);
+    }
+}<pre>

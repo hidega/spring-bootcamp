@@ -1,0 +1,24 @@
+Spring
+Spring Boot v3.x Cloud summary
+cloud 
+<b>Centralized Configuration</b><br/>
+Spring Cloud Config. Externalizes environment-specific <code>application.yaml</code> properties into a central Git repository served by a Config Server, supporting live property updates without rebuilding service images.<br/>
+
+<b>API Gateway / Edge Routing </b><br/>
+Acts as the single entry point for routing, rate limiting, OAuth2/OIDC token relay (BFF pattern), and cross-cutting request/response filters—available in both reactive (Netty) and modern Spring Cloud Gateway MVC (Servlet + Virtual Threads) variants.<br/>
+
+<b>Resilience & Fault Tolerance</b><br/>
+Spring Cloud Circuit Breaker + Resilience4j. Provides circuit breakers, retries, rate limiters, time limiters, and bulkheads to prevent cascading failures when downstream services degrade.<br/>
+
+<b>Service Discovery & Load Balancing</b><br/>
+Spring Cloud Netflix Eureka / Spring Cloud Kubernetes + Spring Cloud LoadBalancer. Allows services to locate each other dynamically by logical service name rather than hardcoded IPs, with client-side load balancing.<br/>
+
+<b>Declarative HTTP Clients</b><br/>
+Spring Interface Clients / Spring Cloud OpenFeign. Reduces boilerplate REST client code. Notably, in Spring Boot 3.x, Spring's native <code>@HttpExchange</code> declarative HTTP interfaces (backed by RestClient or WebClient).<br/>
+
+<b>Event-Driven Messaging Abstraction (Spring Cloud Stream)</b><br/>
+Binds domain event producers/consumers to message brokers like RabbitMQ or Kafka without coupling business code to broker-specific SDKs.<br/>
+
+<b>Distributed Observability</b><br/>
+Micrometer & Micrometer Tracing. Automatically propagates traceId and spanId (W3C Trace Context / B3) across HTTP headers and message brokers, exporting traces and metrics to OpenTelemetry, Jaeger, Zipkin, or Prometheus.
+

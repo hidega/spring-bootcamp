@@ -1,0 +1,9 @@
+Spring
+Important Spring Security annotations
+security preauthorize enablewebsecurity enablemethodsecurity
+<code>@EnableWebSecurity</code> : To activate Spring Security's web filter chain support.<br/>
+<code>@EnableMethodSecurity</code> : To enable AOP-based method-level security annotations.<br/>
+<code>@PreAuthorize</code> : Evaluates a SpEL expression before a method executes — e.g., <code>@PreAuthorize("hasRole('ADMIN') or #userId == authentication.name"</code>).<br/>
+<code>@PostAuthorize</code> : Evaluates a SpEL expression after the method executes, allowing access checks against the returned object via returnObject. <br/>
+<code>@AuthenticationPrincipal</code> : Injects the current principal directly into a controller method parameter. <br/>
+

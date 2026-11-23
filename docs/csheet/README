@@ -25,7 +25,8 @@ Topics by prefix
     bean lifecycle, (auto)configuration, events, annotations usage, AOP, security, MVC and security, 
     Data, Cloud, unit tests, MVC tests, data tests, containerized tests, XML and JSON mapping, 
     profiles, property mapping, notable annotations, OpenAPI stub generation, spring.jpa.open-in-view antipattern,
-    custom auto configuration with org.springframework.boot.autoconfigure.AutoConfiguration.imports 
+    custom auto configuration with org.springframework.boot.autoconfigure.AutoConfiguration.imports,
+    OAuth2 configuration in Spring Boot 3, 
 
 17. Testframeworks [+]
     unit tests w/ JUnit 5 + AssertJ, mocking w/ Mockito, coverage w/ JaCoCo, TDD, BDD, Gherkin, @SpringBootTest

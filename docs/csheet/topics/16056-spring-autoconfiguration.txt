@@ -1,0 +1,20 @@
+Spring
+Custom Autoconfiguration
+autoconfiguration
+<pre>
+package com.example.myclient.autoconfigure;
+
+@AutoConfiguration
+@ConditionalOnClass(MyClient.class) // Only activate if the library class is on the classpath
+@EnableConfigurationProperties(MyClientProperties.class) // Bind application.yaml properties
+public class MyClientAutoConfiguration {
+    @Bean
+    @ConditionalOnMissingBean // Allow consuming apps to define their own custom MyClient bean
+    public MyClient myClient(MyClientProperties properties) {
+        return new MyClient(properties.baseUrl(), properties.timeout());
+    }
+ 
+    // Register this configuration by creating a plain text file at
+    // src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+    // Then add  `com.example.myclient.autoconfigure.MyClientAutoConfiguration`  line to this file
+}</pre>

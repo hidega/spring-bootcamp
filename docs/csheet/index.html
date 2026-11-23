@@ -1130,6 +1130,101 @@ public List&lt;Order&gt; findOrders(EntityManager em, @NotNull String status, @N
 </div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="Spring"><div class="cs-title">Spring</div>
+<div data-tags="lifecycle" class="cs-paragraph" id="spring-spring_bean_lifecycle">
+<div class="cs-title">Spring bean lifecycle</div><div class="cs-text">
+<b>Singleton bean lifecycle</b></br>
+<b>1.</b> Instantiation & Dependency Injection : Spring loads the bean definition and calls the constructor (or <code>@Bean</code> factory method) to create the raw Java object instance. Spring injects dependencies (<code>@Autowired</code> constructor/setter/field values and <code>@Value</code> properties). If the bean implements framework-level interfaces (<code>BeanNameAware, BeanFactoryAware, ApplicationContextAware</code>), Spring passes those references in.</br>
+<b>2.</b> Initialization (The "Ready-to-Use" Phase) : <code>BeanPostProcessor.postProcessBeforeInitialization(), @PostConstruct, InitializingBean.afterPropertiesSet(), @Bean(initMethod = "...")</code>. 
+This is where Spring creates dynamic AOP proxies for <code>@Transactional, @Async, @Cacheable, @Aspects, etc.</code>, and wraps the bean before placing it into the singleton cache. </br>
+<b>3.</b> Destruction (On Container Shutdown) : <code>@PreDestroy, DisposableBean.destroy(), @Bean(destroyMethod = "...")</code></br></br>
+<b>Prototype bean lifecycle</b></br>
+Spring manages the full lifecycle for singleton beans, but for prototype beans, Spring instantiates, injects dependencies, and runs initialization callbacks - and then hands the bean off to the caller without tracking it, meaning <code>@PreDestroy</code> and destruction callbacks are never called by the container.
+</div></div>
+<div data-tags="oauth2" class="cs-paragraph" id="spring-spring_oauth2_security_implementation">
+<div class="cs-title">Spring OAuth2 security implementation</div><div class="cs-text">
+<pre>
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity // Enables @PreAuthorize, @PostAuthorize
+public class SecurityConfig {
+    @Bean
+    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+        converter.setJwtGrantedAuthoritiesConverter(jwt -> { ... }); // Example: extracting roles from a "roles" claim (or nested "realm_access.roles" in Keycloak)         
+        converter.setPrincipalClaimName("preferred_username");    // Optional: use "preferred_username" or "email" instead of "sub" for authentication.getName()
+        return converter;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http.csrf(AbstractHttpConfigurer::disable)   
+            // 1. Stateless REST API: no sessions, no CSRF tokens needed
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // 2. Endpoint authorization rules
+            .authorizeHttpRequests(auth -> auth.requestMatchers("/actuator/health/**", "/actuator/info").permitAll().anyRequest().authenticated())
+            // 3. Configure JWT validation and custom role/claim mapping
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
+        return http.build();
+    }
+}
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+    @GetMapping
+    @PreAuthorize("hasRole('USER')")
+    public List<OrderDto> getMyOrders(@AuthenticationPrincipal Jwt jwt) {
+        String userId = jwt.getSubject();         // Standard OIDC 'sub' claim
+        String email = jwt.getClaimAsString("email");
+        return orderService.findByUserId(userId);
+    }
+}
+</pre>
+</div></div>
+<div data-tags="autoconfiguration" class="cs-paragraph" id="spring-custom_autoconfiguration">
+<div class="cs-title">Custom Autoconfiguration</div><div class="cs-text">
+<pre>
+package com.example.myclient.autoconfigure;
+
+@AutoConfiguration
+@ConditionalOnClass(MyClient.class) // Only activate if the library class is on the classpath
+@EnableConfigurationProperties(MyClientProperties.class) // Bind application.yaml properties
+public class MyClientAutoConfiguration {
+    @Bean
+    @ConditionalOnMissingBean // Allow consuming apps to define their own custom MyClient bean
+    public MyClient myClient(MyClientProperties properties) {
+        return new MyClient(properties.baseUrl(), properties.timeout());
+    }
+ 
+    // Register this configuration by creating a plain text file at
+    // src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+    // Then add  `com.example.myclient.autoconfigure.MyClientAutoConfiguration`  line to this file
+}</pre>
+</div></div>
+<div data-tags="cloud" class="cs-paragraph" id="spring-spring_boot_v3.x_cloud_summary">
+<div class="cs-title">Spring Boot v3.x Cloud summary</div><div class="cs-text">
+<b>Centralized Configuration</b><br/>
+Spring Cloud Config. Externalizes environment-specific <code>application.yaml</code> properties into a central Git repository served by a Config Server, supporting live property updates without rebuilding service images.<br/>
+
+<b>API Gateway / Edge Routing </b><br/>
+Acts as the single entry point for routing, rate limiting, OAuth2/OIDC token relay (BFF pattern), and cross-cutting request/response filters—available in both reactive (Netty) and modern Spring Cloud Gateway MVC (Servlet + Virtual Threads) variants.<br/>
+
+<b>Resilience & Fault Tolerance</b><br/>
+Spring Cloud Circuit Breaker + Resilience4j. Provides circuit breakers, retries, rate limiters, time limiters, and bulkheads to prevent cascading failures when downstream services degrade.<br/>
+
+<b>Service Discovery & Load Balancing</b><br/>
+Spring Cloud Netflix Eureka / Spring Cloud Kubernetes + Spring Cloud LoadBalancer. Allows services to locate each other dynamically by logical service name rather than hardcoded IPs, with client-side load balancing.<br/>
+
+<b>Declarative HTTP Clients</b><br/>
+Spring Interface Clients / Spring Cloud OpenFeign. Reduces boilerplate REST client code. Notably, in Spring Boot 3.x, Spring's native <code>@HttpExchange</code> declarative HTTP interfaces (backed by RestClient or WebClient).<br/>
+
+<b>Event-Driven Messaging Abstraction (Spring Cloud Stream)</b><br/>
+Binds domain event producers/consumers to message brokers like RabbitMQ or Kafka without coupling business code to broker-specific SDKs.<br/>
+
+<b>Distributed Observability</b><br/>
+Micrometer & Micrometer Tracing. Automatically propagates traceId and spanId (W3C Trace Context / B3) across HTTP headers and message brokers, exporting traces and metrics to OpenTelemetry, Jaeger, Zipkin, or Prometheus.
+
+</div></div>
 <div data-tags="aspect aop joinpoint advice pointcut introduction" class="cs-paragraph" id="spring-aspect_oriented_programming_concepts">
 <div class="cs-title">Aspect Oriented Programming Concepts</div><div class="cs-text">
 <i>Aspect</i> is a modularization of a concern that cuts across multiple classes. In Spring AOP, aspects can be implemented using regular classes annotated with @Aspect.<br/>
@@ -1168,6 +1263,87 @@ public class AuditAspect {
     @Around("serviceLayer()")
     public Object auditExecution(ProceedingJoinPoint joinPoint) throws Throwable { ... }
 }</pre>
+</div></div>
+<div data-tags="restcontroller controlleradvice exceptionhandler" class="cs-paragraph" id="spring-rest_controller_example">
+<div class="cs-title">REST controller example</div><div class="cs-text">
+<pre>
+@RestController
+@RequestMapping("/v2/itemendpoint") // Assuming "servicex" is the server context-path or ingress/gateway prefix
+public class ItemController { 
+    public record CreateItemRequest(@NotBlank String name, @Positive int quantity) {}
+
+    public record ItemResponse(String param1, Integer param2, String name, int quantity, Instant createdAt) {}
+
+    @PostMapping("/{param1}")
+    @ResponseStatus(HttpStatus.CREATED) // Returns 201 Created (or use ResponseEntity&lt;ItemResponse&gt; for dynamic headers/status)
+    public ItemResponse createItem(@PathVariable String param1, @RequestParam(defaultValue = "1") Integer param2, 
+                                   @Valid @RequestBody CreateItemRequest request) {
+        return new ItemResponse(param1, param2,  request.name(), request.quantity(), Instant.now());
+    }
+}
+
+@RestControllerAdvice
+public class MyGlobalExceptionHandler {
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(CustomException1.class)
+    public void handleException() { ... }
+}
+</pre>
+</div></div>
+<div data-tags="httpExchange" class="cs-paragraph" id="spring-httpexchange">
+<div class="cs-title">HttpExchange</div><div class="cs-text">
+<pre>
+@HttpExchange("/api/v1/orders")
+public interface OrderClient {
+    @GetExchange("/{id}")
+    OrderDto getOrderById(@PathVariable String id);
+
+    @PostExchange
+    OrderDto createOrder(@RequestBody CreateOrderRequest request);
+}
+
+@Configuration
+public class HttpClientConfig {
+    @Bean
+    public OrderClient orderClient(RestClient.Builder builder) {
+        RestClient restClient = builder.baseUrl("http://order-service:8080")
+            .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE).build();
+        RestClientAdapter adapter = RestClientAdapter.create(restClient);
+        return HttpServiceProxyFactory.builderFor(adapter).build().createClient(OrderClient.class);
+    }
+}
+
+@Service
+public class CheckoutService {
+    private final OrderClient orderClient;
+
+    public OrderDto checkout(CreateOrderRequest request) {
+        return orderClient.createOrder(request);
+    }
+}<pre>
+</div></div>
+<div data-tags="security securityfilterchain securitycontextholder httpsecurity grantedauthority" class="cs-paragraph" id="spring-important_spring_security_classes">
+<div class="cs-title">Important Spring Security classes</div><div class="cs-text">
+<code>SecurityFilterChain</code> : Configures URL authorization rules, CSRF, session management, CORS, and OAuth2/JWT login or resource server filters, etc. <br/>
+<code>HttpSecurity</code> : The builder passed into your <code>SecurityFilterChain @Bean</code> method to assemble the ordered chain of servlet filters (<code>UsernamePasswordAuthenticationFilter, BearerTokenAuthenticationFilter, AuthorizationFilter</code>, etc.).<br/>
+<code>AuthorizationManager</code> : Evaluates whether an <code>Authentication</code> is permitted to access a specific HTTP request or method invocation.<br/>
+<code>PasswordEncoder</code> : Interface for one-way cryptographic password hashing and verification (encode(), matches()).<br/>
+<code>UserDetailsService, UserDetails</code> : Core contract for loading user-specific identity data (username, hashed password, authorities) during username/password authentication.<br/>
+<code>JwtAuthenticationConverter</code> : Converts a validated Jwt token into a Spring <code>AbstractAuthenticationToken</code>, mapping custom JWT claims into <code>GrantedAuthority</code> objects, with OIDC support.<br/>
+<code>SecurityContextHolder</code> : Uses a <code>ThreadLocal</code> (or inheritable/scoped strategy) to store the <code>SecurityContext</code> for the currently executing request thread.<br/>
+<code>SecurityContext</code> : Container holding the current Authentication object.<br/>
+<code>Authentication</code> : Represents the active user or client principal after authentication, exposing <code>getPrincipal(), getCredentials(), getAuthorities(), isAuthenticated()</code>.  <br/>
+<code>GrantedAuthority</code> : Represents a permission or role granted to the principal. 
+
+</div></div>
+<div data-tags="security preauthorize enablewebsecurity enablemethodsecurity" class="cs-paragraph" id="spring-important_spring_security_annotations">
+<div class="cs-title">Important Spring Security annotations</div><div class="cs-text">
+<code>@EnableWebSecurity</code> : To activate Spring Security's web filter chain support.<br/>
+<code>@EnableMethodSecurity</code> : To enable AOP-based method-level security annotations.<br/>
+<code>@PreAuthorize</code> : Evaluates a SpEL expression before a method executes — e.g., <code>@PreAuthorize("hasRole('ADMIN') or #userId == authentication.name"</code>).<br/>
+<code>@PostAuthorize</code> : Evaluates a SpEL expression after the method executes, allowing access checks against the returned object via returnObject. <br/>
+<code>@AuthenticationPrincipal</code> : Injects the current principal directly into a controller method parameter. <br/>
+
 </div></div>
 <div data-tags="enablekafka kafkatemplate kafkalistener" class="cs-paragraph" id="spring-important_kafka_classes">
 <div class="cs-title">Important Kafka classes</div><div class="cs-text">
@@ -1276,7 +1452,7 @@ It allows you to mock static method calls (like <code>System.currentTimeMillis()
 <code>@MockObject</code><br/> 
 Used in integration tests to mock a bean which is not autowired but mocked.
 </div></div>
-<div data-tags="integrationtest zonky" class="cs-paragraph" id="test-spring_boot_integration_test">
+<div data-tags="integrationtest zonky mockuser" class="cs-paragraph" id="test-spring_boot_integration_test">
 <div class="cs-title">Spring Boot Integration test</div><div class="cs-text">
 <b><code>spring-boot-starter-test, spring-boot-testcontainers</code></b> Spring Boot starters<br>
 <code>@SpringBootTest</code><br>
@@ -1284,7 +1460,10 @@ Is used to start the entire Spring Boot application for this test.<br>
 <code>@WebMvcTest</code><br>
 Is used to start only the Spring MVC web layer.<br>
 <code>@DataJpaTest, @AutoConfigureTestDatabase</code><br> 
-Is used to start only the JPA layer. Zonky is a framework to be used with this.</div></div>
+Is used to start only the JPA layer. Zonky is a framework to be used with this.<br/>
+<code>@WithMockUser, @WithJwt</code> Populates a mock <code>SecurityContext</code> in JUnit/MockMvc tests.
+
+</div></div>
 <div data-tags="bdd gherkin cucumber" class="cs-paragraph" id="test-bdd_tests_in_java">
 <div class="cs-title">BDD Tests in Java</div><div class="cs-text">
 Behaviour Driven Development tests.
