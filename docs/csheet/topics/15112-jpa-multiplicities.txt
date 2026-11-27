@@ -10,7 +10,7 @@ public class Employee {
 
   @ManyToMany
   @JoinTable(name="EMP_PROJ", joinColumns=@JoinColumn(name="EMP_ID"), inverseJoinColumns=@JoinColumn(name="PROJ_ID"))
-  private List<Project> projects; 
+  private List&lt;Project&gt; projects; 
 
   @OneToOne
   @JoinColumn(name="PSPACE_ID")
@@ -20,13 +20,13 @@ public class Employee {
 @Entity
 public class Department {
   @OneToMany(mappedBy="department")
-  private Collection<Employee> employees;
+  private Collection&lt;Employee&gt; employees;
 }
 
 @Entity
 public class Project {
   @ManyToMany(mappedBy="projects")
-  private List<Employee> employees; 
+  private List&lt;Employee&gt; employees; 
 }
 
 @Entity

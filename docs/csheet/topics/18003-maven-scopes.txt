@@ -10,4 +10,4 @@ maven scope compile provided runtime
 <code><b>test</b></code> : This scope is used for dependencies that are required for test compilation and execution phases. 
   This scope is not transitive.<br/>
 <code><b>system</b></code> : Same as <code>provided</code>, except that you have to provide the JAR that contains it explicitly.<br/>
-<code><b>import</b></code> : This scope is only used on a dependency of type <code>pom</code> in the <dependencyManagement> section. 
+<code><b>import</b></code> : This scope is only used on a dependency of type <code>pom</code> in the &lt;dependencyManagement&gt; section. 

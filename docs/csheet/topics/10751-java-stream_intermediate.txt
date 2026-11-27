@@ -2,7 +2,9 @@ Java
 Java stream intermediate operations
 stream intermediate  
 <b>Stateless</b><br/>
-<code>filter(Predicate&lt;T>), map(Function&lt;T, R&gt;), flatMap(Function&lt;T, Stream&lt;R&gt;), mapMulti(BiConsumer&lt;T, Consumer&lt;R&gt;), peek(Consumer&lt;T&gt;)</code><br/>
+<code>filter(Predicate&lt;T>), map(Function&lt;T, R&gt;), flatMap(Function&lt;T, Stream&lt;R&gt;), 
+mapMulti(BiConsumer&lt;T, Consumer&lt;R&gt;), peek(Consumer&lt;T&gt;)</code><br/>
 <b>Stateful</b><br/>
-<code>distinct(), sorted(), sorted(Comparator&lt;T&gt;), limit(long maxSize), skip(long n), dropWhile(Predicate&lt;T&gt;)</code>
+<code>distinct(), sorted(), sorted(Comparator&lt;T&gt;), limit(long maxSize), skip(long n), 
+dropWhile(Predicate&lt;T&gt;)</code>
 

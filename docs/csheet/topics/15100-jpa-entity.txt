@@ -24,7 +24,7 @@ public class Employee extends AbstractBaseEntity {
 
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "attributes", columnDefinition = "jsonb")
-  private Map<String, Object> attributes;
+  private Map&lt;String, Object&gt; attributes;
 
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;

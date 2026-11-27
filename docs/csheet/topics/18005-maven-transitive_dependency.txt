@@ -2,4 +2,4 @@ Maven
 Transitive dependencies and resolution
 maven transitive dependencies
 A -> B -> C means you get C automatically. In case of conflict the nearest definition wins. 
-Fixed with &lt;exclusions&gt; or &lt;dependencyManagement&gt.
+Fixed with &lt;exclusions&gt; or &lt;dependencyManagement&gt;.

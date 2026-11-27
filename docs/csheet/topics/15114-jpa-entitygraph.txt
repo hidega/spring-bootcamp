@@ -19,6 +19,6 @@ entitygraph
 @Entity
 public class Post {
     @OneToMany(mappedBy = "post")
-    private List<Comment> comments = new ArrayList<>(); 
+    private List&lt;Comment&gt; comments = new ArrayList&lt;&gt;(); 
 }</pre>
 

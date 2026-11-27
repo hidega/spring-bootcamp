@@ -1,10 +1,18 @@
 Spring
 Spring bean lifecycle
 lifecycle
-<b>Singleton bean lifecycle</b></br>
-<b>1.</b> Instantiation & Dependency Injection : Spring loads the bean definition and calls the constructor (or <code>@Bean</code> factory method) to create the raw Java object instance. Spring injects dependencies (<code>@Autowired</code> constructor/setter/field values and <code>@Value</code> properties). If the bean implements framework-level interfaces (<code>BeanNameAware, BeanFactoryAware, ApplicationContextAware</code>), Spring passes those references in.</br>
-<b>2.</b> Initialization (The "Ready-to-Use" Phase) : <code>BeanPostProcessor.postProcessBeforeInitialization(), @PostConstruct, InitializingBean.afterPropertiesSet(), @Bean(initMethod = "...")</code>. 
-This is where Spring creates dynamic AOP proxies for <code>@Transactional, @Async, @Cacheable, @Aspects, etc.</code>, and wraps the bean before placing it into the singleton cache. </br>
-<b>3.</b> Destruction (On Container Shutdown) : <code>@PreDestroy, DisposableBean.destroy(), @Bean(destroyMethod = "...")</code></br></br>
-<b>Prototype bean lifecycle</b></br>
-Spring manages the full lifecycle for singleton beans, but for prototype beans, Spring instantiates, injects dependencies, and runs initialization callbacks - and then hands the bean off to the caller without tracking it, meaning <code>@PreDestroy</code> and destruction callbacks are never called by the container.
+<b>Singleton bean lifecycle</b><br/>
+<b>1.</b> Instantiation & Dependency Injection : Spring loads the bean definition and calls the 
+constructor (or <code>@Bean</code> factory method) to create the raw Java object instance. 
+Spring injects dependencies (<code>@Autowired</code> constructor/setter/field values and <code>@Value</code> properties). 
+If the bean implements framework-level interfaces (<code>BeanNameAware, BeanFactoryAware, ApplicationContextAware</code>), 
+Spring passes those references in.<br/>
+<b>2.</b> Initialization (The "Ready-to-Use" Phase) : <code>BeanPostProcessor.postProcessBeforeInitialization(),
+ @PostConstruct, InitializingBean.afterPropertiesSet(), @Bean(initMethod = "...")</code>. 
+This is where Spring creates dynamic AOP proxies for <code>@Transactional, @Async, @Cacheable, @Aspects, etc.</code>, 
+and wraps the bean before placing it into the singleton cache. <br/>
+<b>3.</b> Destruction (On Container Shutdown) : <code>@PreDestroy, DisposableBean.destroy(), @Bean(destroyMethod = "...")</code><br/><br/>
+<b>Prototype bean lifecycle</b><br/>
+Spring manages the full lifecycle for singleton beans, but for prototype beans, Spring instantiates, injects dependencies, 
+and runs initialization callbacks - and then hands the bean off to the caller without tracking it, meaning 
+<code>@PreDestroy</code> and destruction callbacks are never called by the container.

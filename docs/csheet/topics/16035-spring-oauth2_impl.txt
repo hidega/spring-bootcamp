@@ -32,7 +32,7 @@ public class SecurityConfig {
 public class OrderController {
     @GetMapping
     @PreAuthorize("hasRole('USER')")
-    public List<OrderDto> getMyOrders(@AuthenticationPrincipal Jwt jwt) {
+    public List&lt;OrderDto&gt; getMyOrders(@AuthenticationPrincipal Jwt jwt) {
         String userId = jwt.getSubject();         // Standard OIDC 'sub' claim
         String email = jwt.getClaimAsString("email");
         return orderService.findByUserId(userId);

@@ -29,4 +29,4 @@ public class CheckoutService {
     public OrderDto checkout(CreateOrderRequest request) {
         return orderClient.createOrder(request);
     }
-}<pre>
+}</pre>

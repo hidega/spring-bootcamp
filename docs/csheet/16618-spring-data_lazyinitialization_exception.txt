@@ -1,0 +1,8 @@
+Spring
+Why does LazyInitializationException happen?
+lazyinitializationexception
+It occurs when code accesses an uninitialized lazy proxy after the Hibernate 
+persistence context (session) has closed—commonly during JSON serialization in a controller. 
+Switching to <code>FetchType.EAGER</code> forces Hibernate to always load relationships even when unneeded, 
+causing massive memory overhead and Cartesian product queries. Instead, fetch required associations 
+explicitly per use case and map to DTOs inside the service layer. 

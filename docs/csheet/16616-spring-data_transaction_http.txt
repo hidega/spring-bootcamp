@@ -1,0 +1,6 @@
+Spring
+External HTTP call inside a @Transactional method
+transactional
+Spring holds onto the database connection from the connection pool (e.g., HikariCP) for the entire duration of the transaction. 
+If the external API slows down or times out, database connections stay locked, quickly exhausting the connection pool and crashing unrelated endpoints. 
+External calls should stay outside transaction boundaries, paired with idempotency keys or outbox patterns.

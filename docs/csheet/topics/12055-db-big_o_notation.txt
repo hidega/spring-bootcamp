@@ -1,4 +1,4 @@
 Database theory
 Big O notation
 bigonotation
-O(g) := { f : there exist positive constants c and n' such that 0 <= f(n) <= cg(n) for all n > n' }
+O(g) := { f : there exist positive constants c and n' such that 0 &lt;= f(n) &lt;= cg(n) for all n &gt; n' }
