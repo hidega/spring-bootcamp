@@ -1,0 +1,9 @@
+Database theory
+Two phase commit
+twophasecommit
+Two-phase commit (2PC) is a distributed protocol that ensures a transaction across multiple 
+databases or nodes either commits everywhere or aborts everywhere. 
+A central coordinator manages the process across participant nodes using two steps:i<br/>
+• Phase 1 (Prepare): The coordinator asks all participants if they can commit. Each participant stages the changes, writes to a durable log, locks needed resources, and votes Yes or No.<br/>
+• Phase 2 (Commit or Abort): If every participant votes Yes, the coordinator tells all of them to commit. If any vote No (or time out), the coordinator tells all of them to roll back.<br/>
+2PC guarantees strong atomicity. However, it is a blocking protocol: if the coordinator crashes after collecting votes, participants can remain stuck holding locks until it recovers. Because of latency and blocking risks, it is typically used inside tightly coupled databases rather than across independent microservices.

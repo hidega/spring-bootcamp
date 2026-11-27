@@ -1,0 +1,20 @@
+Spring
+Pagination and sorting
+pageable pageRequest sort page, slice, pagedModel
+<pre>
+interface PagingAndSortingRepository&lt;T, U&gt; {
+  /* 
+  Input specifications: 
+    Pageable - interface describing the requested page
+    PageRequest - standard implementation of Pageable
+    Sort - column, direction
+  Output containers: 
+    Slice - getContent(), hasNext(), hasPrevious()
+    Page - extends Slice, contains the List of data by getContent(), 
+           plus global metadata: getTotalElements(), getTotalPages(), ...
+    PagedModel - stable JSON serialization wrapper
+  */
+  Page&lt;T&gt; findAll(Pageable pageable); 
+}
+</pre>
+

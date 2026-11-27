@@ -1,0 +1,18 @@
+Spring
+Spring data repository hierarchy
+repository crudrepository pagingandsortingrepository
+<b>Hierarchy of Spring Repositories</b>
+<pre>
+                   Repository&lt;T, ID&gt;  (Marker Interface)
+                     ▲            ▲
+                     │            │
+  CrudRepository&lt;T, ID&gt;    PagingAndSortingRepository&lt;T, ID&gt;
+          ▲                                  ▲
+          │                                  │
+ListCrudRepository&lt;T, ID&gt;      ListPagingAndSortingRepository&lt;T, ID&gt;
+          ▲                                  ▲
+          │                                  │
+          └────────────────┬─────────────────┘
+                           │  (+ QueryByExampleExecutor&lt;T&gt;)
+                   JpaRepository&lt;T, ID&gt;
+</pre>

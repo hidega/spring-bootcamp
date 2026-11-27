@@ -1,0 +1,11 @@
+Spring
+Modifying query annotation
+modifying clearAutomatically flushAutomatically
+<pre>
+@Modifying(clearAutomatically=true, // Defines whether we should clear the underlying 
+                                    // persistence context after executing the modifying query.
+           flushAutomatically=true  // Defines whether we should flush the underlying 
+                                    // persistence context before executing the modifying query.
+)
+@Query("DELETE FROM AuditLog l WHERE l.createdAt &lt; :cutoff")
+int bulkDeleteArchivedLogs(@Param("cutoff") LocalDate cutoff);</pre>

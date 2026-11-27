@@ -1,0 +1,11 @@
+Database theory
+Transactional outbox pattern
+transactionaloutbox outbox
+How to atomically update the database and send messages to a message broker?<br/>
+It’s often undesirable to couple the service to both the database and the message broker.
+If the database transaction commits then the messages must be sent. Conversely, if the database rolls back, 
+the messages must not be sent. Messages must be sent to the message broker in the order they were 
+sent by the service. This ordering must be preserved across multiple service instances that update the same aggregate.<br/>
+The solution is for the service that sends the message to first store the message in the database 
+as part of the transaction that updates the business entities. A separate process then sends the 
+messages to the message broker.

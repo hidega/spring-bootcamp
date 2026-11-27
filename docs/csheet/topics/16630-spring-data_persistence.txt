@@ -1,0 +1,33 @@
+Spring
+Scenarios of persisting entites
+persistence unchecked checked
+<table>
+  <thead>
+    <tr>
+      <th>Scenario (Inside @Transactional <br/>in Spring Data JPA)</th>
+      <th>Must Call save()?</th>
+      <th>Default Transaction Outcome</th>
+      <th>Persisted to DB?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Normal return (no exception)</td>
+      <td>No (for managed entities)</td>
+      <td>COMMIT after dirty-check flush</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>2. Unchecked exception (RuntimeException / Error)</td>
+      <td>N/A</td>
+      <td>ROLLBACK</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>3. Checked exception (Exception)</td>
+      <td>N/A</td>
+      <td>COMMIT (unless rollbackFor is set)</td>
+      <td>Yes (dirty changes up to throw point)</td>
+    </tr>
+  </tbody>
+</table>

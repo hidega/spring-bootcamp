@@ -1149,7 +1149,7 @@ public class Employee extends AbstractBaseEntity {
 @DiscriminatorValue("1")
 public class ContractEmployee extends Employee { ... }</pre>
 </div></div>
-<div data-tags="onetoone onetomany manytomany manytomany" class="cs-paragraph" id="jpa-multiplicities">
+<div data-tags="onetoone onetomany manytomany manytomany cascade joincolumn" class="cs-paragraph" id="jpa-multiplicities">
 <div class="cs-title">Multiplicities</div><div class="cs-text">
 <pre>
 @Entity 
@@ -1501,20 +1501,87 @@ public class EventProducerService {
   }
 }</pre>
 </div></div>
-<div data-tags="transactional propagation rollback" class="cs-paragraph" id="spring-spring_data_transactions">
+<div data-tags="repository crudrepository pagingandsortingrepository" class="cs-paragraph" id="spring-spring_data_repository_hierarchy">
+<div class="cs-title">Spring data repository hierarchy</div><div class="cs-text">
+<b>Hierarchy of Spring Repositories</b>
+<pre>
+                   Repository&lt;T, ID&gt;  (Marker Interface)
+                     ▲            ▲
+                     │            │
+  CrudRepository&lt;T, ID&gt;    PagingAndSortingRepository&lt;T, ID&gt;
+          ▲                                  ▲
+          │                                  │
+ListCrudRepository&lt;T, ID&gt;      ListPagingAndSortingRepository&lt;T, ID&gt;
+          ▲                                  ▲
+          │                                  │
+          └────────────────┬─────────────────┘
+                           │  (+ QueryByExampleExecutor&lt;T&gt;)
+                   JpaRepository&lt;T, ID&gt;
+</pre>
+</div></div>
+<div data-tags="pageable pageRequest sort page, slice, pagedModel" class="cs-paragraph" id="spring-pagination_and_sorting">
+<div class="cs-title">Pagination and sorting</div><div class="cs-text">
+<pre>
+interface PagingAndSortingRepository&lt;T, U&gt; {
+  /* 
+  Input specifications: 
+    Pageable - interface describing the requested page
+    PageRequest - standard implementation of Pageable
+    Sort - column, direction
+  Output containers: 
+    Slice - getContent(), hasNext(), hasPrevious()
+    Page - extends Slice, contains the List of data by getContent(), 
+           plus global metadata: getTotalElements(), getTotalPages(), ...
+    PagedModel - stable JSON serialization wrapper
+  */
+  Page&lt;T&gt; findAll(Pageable pageable); 
+}
+</pre>
+
+</div></div>
+<div data-tags="transactional propagation rollback isolation" class="cs-paragraph" id="spring-spring_data_transactions">
 <div class="cs-title">Spring Data transactions</div><div class="cs-text">
 <pre>
-@Transactional(isolation label noRollbackFor noRollbackForClassName propagation readOnly
-rollbackFor rollbackForClassName timeout timeoutString transactionManager value) </pre>
-Levels defined by <code>Propagation</code><br/>
+@Transactional(isolation label noRollbackFor noRollbackForClassName 
+               propagation readOnly rollbackFor rollbackForClassName 
+               timeout timeoutString transactionManager value)</pre>
+Default isolation level is <code>Isolation.DEFAULT</code>, which is READ_COMMITTED for Postgres, Oracle, SQLServer and REPEATABLE_READ for InnoDB. <br/>
+Levels defined by <code>Propagation</code><br/>:
+<b><code>REQUIRED</code></b> - DEFAULT. Support a current transaction, create a new one if none exists. <br/> 
 <b><code>MANDATORY</code></b> - Support a current transaction, throw an exception if none exists. <br/>
 <b><code>NESTED</code></b> - Execute within a nested transaction if a current transaction exists, behave like REQUIRED otherwise. <br/> 
 <b><code>NEVER</code></b> - Execute non-transactionally, throw an exception if a transaction exists. <br/> 
 <b><code>NOT_SUPPORTED</code></b> - Execute non-transactionally, suspend the current transaction if one exists. <br/> 
-<b><code>REQUIRED</code></b> - Support a current transaction, create a new one if none exists. <br/> 
 <b><code>REQUIRES_NEW</code></b> - Create a new transaction, and suspend the current transaction if one exists. <br/> 
 <b><code>SUPPORTS</code></b> - Support a current transaction, execute non-transactionally if none exists.
  
+</div></div>
+<div data-tags="query" class="cs-paragraph" id="spring-query_annotation">
+<div class="cs-title">Query annotation</div><div class="cs-text">
+<pre>
+@Query(countName    // Returns the name of the NamedQuery to be used to 
+                   // execute count queries when pagination is used.
+   countProjection // Defines the projection part of the count query 
+                   // that is generated for pagination.
+   countQuery      // Defines a special count query that shall be used for pagination 
+                   // queries to look up the total number of elements for a page.
+   name            // The named query to be used.
+   nativeQuery     // whether the given query is a native one.
+   queryRewriter   // Define a QueryRewriter that should be applied to 
+                   // the query string after the query is fully assembled.
+   value           // SQL
+)</pre>
+</div></div>
+<div data-tags="modifying clearAutomatically flushAutomatically" class="cs-paragraph" id="spring-modifying_query_annotation">
+<div class="cs-title">Modifying query annotation</div><div class="cs-text">
+<pre>
+@Modifying(clearAutomatically=true, // Defines whether we should clear the underlying 
+                                    // persistence context after executing the modifying query.
+           flushAutomatically=true  // Defines whether we should flush the underlying 
+                                    // persistence context before executing the modifying query.
+)
+@Query("DELETE FROM AuditLog l WHERE l.createdAt &lt; :cutoff")
+int bulkDeleteArchivedLogs(@Param("cutoff") LocalDate cutoff);</pre>
 </div></div>
 <div data-tags="openinview" class="cs-paragraph" id="spring-open-in-view_antipattern">
 <div class="cs-title">Open-in-view antipattern</div><div class="cs-text">
@@ -1524,6 +1591,113 @@ While it masks <code>LazyInitializationExceptions</code>, it hurts scalability u
 connections during non-DB work (like external HTTP calls or JSON serialization) and hides accidental N+1 queries
 in the web layer. In production microservices, we set <code>spring.jpa.open-in-view=false</code> and ensure all required associations 
 are explicitly fetched via <code>JOIN FETCH</code>, <code>@EntityGraph</code>, or DTO projections inside <code>@Transactional</code> service methods.
+</div></div>
+<div data-tags="persistence unchecked checked" class="cs-paragraph" id="spring-scenarios_of_persisting_entites">
+<div class="cs-title">Scenarios of persisting entites</div><div class="cs-text">
+<table>
+  <thead>
+    <tr>
+      <th>Scenario (Inside @Transactional <br/>in Spring Data JPA)</th>
+      <th>Must Call save()?</th>
+      <th>Default Transaction Outcome</th>
+      <th>Persisted to DB?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Normal return (no exception)</td>
+      <td>No (for managed entities)</td>
+      <td>COMMIT after dirty-check flush</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>2. Unchecked exception (RuntimeException / Error)</td>
+      <td>N/A</td>
+      <td>ROLLBACK</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>3. Checked exception (Exception)</td>
+      <td>N/A</td>
+      <td>COMMIT (unless rollbackFor is set)</td>
+      <td>Yes (dirty changes up to throw point)</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+<div data-tags="nplusone lazy eager joinfetch" class="cs-paragraph" id="spring-n+1_problem">
+<div class="cs-title">N+1 problem</div><div class="cs-text">
+<pre>
+@Entity
+public class Department {
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true) // FetchType.LAZY is the default for @OneToMany
+    private List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();
+}
+
+@Entity 
+public class Employee {   
+    // Explicitly set to LAZY (JPA defaults @ManyToOne to EAGER)
+    // LAZY does not always solve the issue, often makes things worse
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) 
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
+}
+
+// You can achieve the exact same SQL LEFT JOIN declaratively without 
+// writing JPQL by annotating a repository method with @EntityGraph(attributePaths = "employees")
+// Batch fetching with @BatchSize is another approach to fix the issue.
+public interface DepartmentRepository extends JpaRepository&lt;Department, Long&gt; {
+    @Query("SELECT DISTINCT d FROM Department d LEFT JOIN FETCH d.employees")
+    List&lt;Department&gt; findAllWithEmployees(); 
+}
+
+@Service
+public class DepartmentService {
+    public int countFemaleEmployees() {
+        departmentRepository.findAll(); // 1 query
+        List&lt;Employee&gt; employees = department.getEmployees(); // N separate queries
+    }
+}
+</pre>
+
+
+</div></div>
+<div data-tags="cascade" class="cs-paragraph" id="spring-cascade_action_situation">
+<div class="cs-title">Cascade action situation</div><div class="cs-text">
+<table class="grid-table">
+  <thead>
+    <tr>
+      <th>Mechanism</th>
+      <th>Where It Runs</th>
+      <th>Trigger Condition</th>
+      <th>Pros &amp; Cons</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>JPA CascadeType.REMOVE (part of CascadeType.ALL)</td>
+      <td>JVM / Hibernate Persistence Context</td>
+      <td>Deleting the parent entity (departmentRepository.delete(dept)).</td>
+      <td>Respects JPA lifecycle events and 2nd-level cache, but loads all children 
+          into memory and fires N+1 DELETE statements.</td>
+    </tr>
+    <tr>
+      <td>JPA orphanRemoval = true</td>
+      <td>JVM / Hibernate Persistence Context</td>
+      <td>Removing a child from the parent's collection (dept.getEmployees().remove(emp) 
+          or dept.removeEmployee(emp)) or deleting the parent.</td>
+      <td>Automatically deletes children that are no longer referenced by the parent during 
+          dirty checking—something DB ON DELETE CASCADE cannot do.</td>
+    </tr>
+    <tr>
+      <td>SQL ON DELETE CASCADE (Flyway / Liquibase DDL)</td>
+      <td>Database Engine</td>
+      <td>Any DELETE FROM department WHERE id = ? (via JPA, bulk JPQL @Modifying, or direct SQL).</td>
+      <td>Fastest possible execution (a single DELETE on department; DB cascades internally), 
+          but bypasses Hibernate's 1st/2nd-level caches and @PreRemove listeners.</td>
+    </tr>
+  </tbody>
+</table>
 </div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="Test"><div class="cs-title">Test</div>

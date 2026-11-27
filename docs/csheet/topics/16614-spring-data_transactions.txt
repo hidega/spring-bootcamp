@@ -1,15 +1,17 @@
 Spring
 Spring Data transactions
-transactional propagation rollback
+transactional propagation rollback isolation
 <pre>
-@Transactional(isolation label noRollbackFor noRollbackForClassName propagation readOnly
-rollbackFor rollbackForClassName timeout timeoutString transactionManager value) </pre>
-Levels defined by <code>Propagation</code><br/>
+@Transactional(isolation label noRollbackFor noRollbackForClassName 
+               propagation readOnly rollbackFor rollbackForClassName 
+               timeout timeoutString transactionManager value)</pre>
+Default isolation level is <code>Isolation.DEFAULT</code>, which is READ_COMMITTED for Postgres, Oracle, SQLServer and REPEATABLE_READ for InnoDB. <br/>
+Levels defined by <code>Propagation</code><br/>:
+<b><code>REQUIRED</code></b> - DEFAULT. Support a current transaction, create a new one if none exists. <br/> 
 <b><code>MANDATORY</code></b> - Support a current transaction, throw an exception if none exists. <br/>
 <b><code>NESTED</code></b> - Execute within a nested transaction if a current transaction exists, behave like REQUIRED otherwise. <br/> 
 <b><code>NEVER</code></b> - Execute non-transactionally, throw an exception if a transaction exists. <br/> 
 <b><code>NOT_SUPPORTED</code></b> - Execute non-transactionally, suspend the current transaction if one exists. <br/> 
-<b><code>REQUIRED</code></b> - Support a current transaction, create a new one if none exists. <br/> 
 <b><code>REQUIRES_NEW</code></b> - Create a new transaction, and suspend the current transaction if one exists. <br/> 
 <b><code>SUPPORTS</code></b> - Support a current transaction, execute non-transactionally if none exists.
  

@@ -1,0 +1,37 @@
+Spring
+N+1 problem
+nplusone lazy eager joinfetch
+<pre>
+@Entity
+public class Department {
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true) // FetchType.LAZY is the default for @OneToMany
+    private List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();
+}
+
+@Entity 
+public class Employee {   
+    // Explicitly set to LAZY (JPA defaults @ManyToOne to EAGER)
+    // LAZY does not always solve the issue, often makes things worse
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) 
+    @JoinColumn(name = "department_id", nullable = false)
+    private Department department;
+}
+
+// You can achieve the exact same SQL LEFT JOIN declaratively without 
+// writing JPQL by annotating a repository method with @EntityGraph(attributePaths = "employees")
+// Batch fetching with @BatchSize is another approach to fix the issue.
+public interface DepartmentRepository extends JpaRepository&lt;Department, Long&gt; {
+    @Query("SELECT DISTINCT d FROM Department d LEFT JOIN FETCH d.employees")
+    List&lt;Department&gt; findAllWithEmployees(); 
+}
+
+@Service
+public class DepartmentService {
+    public int countFemaleEmployees() {
+        departmentRepository.findAll(); // 1 query
+        List&lt;Employee&gt; employees = department.getEmployees(); // N separate queries
+    }
+}
+</pre>
+
+

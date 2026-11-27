@@ -1,6 +1,6 @@
 JPA
 Multiplicities
-onetoone onetomany manytomany manytomany
+onetoone onetomany manytomany manytomany cascade joincolumn
 <pre>
 @Entity 
 public class Employee {

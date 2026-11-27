@@ -151,3 +151,13 @@ body, html {
 .cs-resultspanel .cs-resultentry:hover {  
   background: #aaaaaa;
 }
+table {
+  border-collapse: collapse;
+}
+th {
+  border: 1px solid #222;
+}
+td {
+  border: 1px solid #222;
+  padding: 0.2rem;
+}

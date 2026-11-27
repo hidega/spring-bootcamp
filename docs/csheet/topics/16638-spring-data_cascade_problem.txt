@@ -1,0 +1,37 @@
+Spring
+Cascade action situation
+cascade
+<table class="grid-table">
+  <thead>
+    <tr>
+      <th>Mechanism</th>
+      <th>Where It Runs</th>
+      <th>Trigger Condition</th>
+      <th>Pros &amp; Cons</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>JPA CascadeType.REMOVE (part of CascadeType.ALL)</td>
+      <td>JVM / Hibernate Persistence Context</td>
+      <td>Deleting the parent entity (departmentRepository.delete(dept)).</td>
+      <td>Respects JPA lifecycle events and 2nd-level cache, but loads all children 
+          into memory and fires N+1 DELETE statements.</td>
+    </tr>
+    <tr>
+      <td>JPA orphanRemoval = true</td>
+      <td>JVM / Hibernate Persistence Context</td>
+      <td>Removing a child from the parent's collection (dept.getEmployees().remove(emp) 
+          or dept.removeEmployee(emp)) or deleting the parent.</td>
+      <td>Automatically deletes children that are no longer referenced by the parent during 
+          dirty checking—something DB ON DELETE CASCADE cannot do.</td>
+    </tr>
+    <tr>
+      <td>SQL ON DELETE CASCADE (Flyway / Liquibase DDL)</td>
+      <td>Database Engine</td>
+      <td>Any DELETE FROM department WHERE id = ? (via JPA, bulk JPQL @Modifying, or direct SQL).</td>
+      <td>Fastest possible execution (a single DELETE on department; DB cascades internally), 
+          but bypasses Hibernate's 1st/2nd-level caches and @PreRemove listeners.</td>
+    </tr>
+  </tbody>
+</table>
