@@ -21,7 +21,7 @@ Topics by prefix
     attribute converter, JSON mapping, table inheritance eg. SINGLE_TABLE,
     rollback strategy (on exception), entity listeners
 
-16. Spring [4]
+16. Spring [+]
     bean lifecycle, (auto)configuration, events, annotations usage, AOP, security, MVC and security, 
     Data, Cloud, unit tests, MVC tests, data tests, containerized tests, XML and JSON mapping, 
     profiles, property mapping, notable annotations, OpenAPI stub generation, spring.jpa.open-in-view antipattern,

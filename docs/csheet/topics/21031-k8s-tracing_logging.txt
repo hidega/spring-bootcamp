@@ -1,8 +1,8 @@
 K8s
 Logging and tracing among services
-logging tracing micrometer zipkin jaeger
-The moment log.error(...) is executed, the platform splits your log data into two distinct channels.<br/>
-(1) The Log Pipeline (To Splunk, Grafana Loki, or Elasticsearch). 
+logging tracing micrometer zipkin jaeger elasticsearch grafana splunk fluentd
+The moment <code>log.error(...)</code> is executed, the platform splits your log data into two distinct channels.<br/>
+(1) The Log Pipeline (To Splunk, Grafana Loki, or Elasticsearch + fluentd ). 
 The logging framework like Logback intercepts the call and enrichs it using the MDC.<br/>
 (2) The Tracing Pipeline (To Zipkin, Jaeger, or Grafana Tempo). 
 Spring's telemetry engine (Micrometer Tracing) captures errors.

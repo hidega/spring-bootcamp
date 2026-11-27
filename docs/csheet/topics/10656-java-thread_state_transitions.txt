@@ -1,6 +1,6 @@
 Java
 State transitions of a thread
-thread state transitions wait notify sleep join
+thread state transitions wait notify sleep join interrupt
 1. <code>Object::wait()</code> and <code>Object::notify()</code> or <code>notifyAll()</code><br/>
   The wait mechanism requires the calling thread to hold the object's monitor lock.
   Invoking <code>object.wait()</code> drops the monitor lock and moves the thread from RUNNABLE to WAITING.

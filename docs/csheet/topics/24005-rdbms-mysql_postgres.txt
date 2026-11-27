@@ -1,0 +1,17 @@
+RDBMS
+PostgreSQL vs MySQL
+postgres mysql
+<b>Deferrable Foreign Keys</b> : PostgreSQL supports DEFERRABLE INITIALLY DEFERRED constraints, 
+allowing you to temporarily violate a foreign key or unique constraint mid-transaction and validate it only at COMMIT. 
+MySQL checks foreign keys immediately per row/statement and does not support deferrable constraints.<br/>
+<b>Sequences</b> : Postgres has sequences, MySQL not<br/>
+<b>Transactional DDL</b> : In PostgreSQL, almost all DDL statements are fully transactional. 
+In MySQL, DDL statements issue an implicit COMMIT before and after execution, so a failed migration 
+script leaves partial schema changes behind.<br/>
+<b>MVCC Implementation</b> : Both provide non-blocking reads via MVCC (MultiVersion Concurrency Control).
+READ COMMITTED default in Postgres; REPEATABLE READ default in MySQL.
+PostgreSQL stores old row versions directly inside the main table heap.
+MySQL (InnoDB) keeps the latest row in place and stores previous versions in a separate Undo Logs.<br/>
+<b>Locking situations</b> : MySQL's locking mechanism in REPEATABLE READ can trigger unexpected 
+deadlocks under high-concurrency range inserts. PostgreSQL's REPEATABLE READ implements true 
+Snapshot Isolation without blocking concurrent inserts.

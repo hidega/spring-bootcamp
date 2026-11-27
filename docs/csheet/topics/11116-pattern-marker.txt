@@ -1,4 +1,4 @@
 Pattern
-Marker pattern
+Marker pattern (S)
 marker
 Empty interface to associate metadata with a class. 

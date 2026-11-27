@@ -1,5 +1,5 @@
 Pattern
-Factory method pattern
+Factory method pattern (C)
 factorymethod
 Define an interface for creating a single object, but let subclasses decide which class to instantiate. 
 Factory Method lets a class defer instantiation to subclasses. 

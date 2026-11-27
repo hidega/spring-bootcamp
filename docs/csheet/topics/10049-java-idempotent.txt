@@ -1,0 +1,6 @@
+Java
+Idempotent operation
+idempotent
+In software, an <i>idempotent</i> operation produces the same result and system state whether 
+it runs once or multiple times with identical inputs. It lets systems safely retry failed 
+requests without creating duplicate side effects, such as charging a customer twice.

@@ -1,5 +1,5 @@
 Java 
 Java stream terminal operations
-stream terminal operation
+stream terminal 
 <code>collect(Collector), count(), reduce(...), min(Comparator), max(Comparator), toArray(), toList(),
 findFirst(), findAny(), allMatch(), anyMatch(), forEach()</code>

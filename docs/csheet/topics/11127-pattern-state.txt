@@ -1,5 +1,5 @@
 Pattern
-State pattern
+State pattern (B)
 state
 Allow an object to alter its behavior when its internal state changes. The object will appear to change 
 its class. State design pattern is used for defining the state machine for an object. Each state of 

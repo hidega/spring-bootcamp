@@ -1,8 +1,8 @@
 Java 
 MDC
 mdc
-MDC in Log4j allows us to fill a map-like structure with pieces of information that are 
+MDC (Mapped Diagnostic Context) in Log4j allows us to fill a map-like structure with pieces of information that are 
 accessible to the appender when the log message is actually written.
 MDC is available in SLF4J and Logback too, under the condition that it is supported by the underlying logging library.
 Configured in <code>logback.xml</code>.<br/>
-MDC implementations typically use ThreadLocals to store the contextual information.  
+MDC implementations typically use thread local objects to store the contextual information.  

@@ -2,5 +2,6 @@ Java
 Optional
 optional
 <pre>
-TODO
-</pre>
+of(value), ofNullable(value), empty(), map(), flatMap(), filter(), 
+or(), orElse(defaultValue), orElseGet(Supplier), orElseThrow(Supplier), 
+ifPresentOrElse(Consumer, Runnable)</pre>

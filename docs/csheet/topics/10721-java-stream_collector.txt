@@ -1,0 +1,28 @@
+Java 
+Collector interface for stream
+collector
+<pre>
+//  T - the type of input elements to the reduction operation
+//  A - the mutable accumulation type of the reduction operation 
+//  R - the result type of the reduction operation
+public interface Collector&lt;T,A,R&gt; {
+  // A function that folds a value into a mutable result container.
+  BiConsumer&lt;A,T&gt; accumulator(); 
+
+  // A function that accepts two partial results and merges them.
+  BinaryOperator&lt;A&gt; combiner(); 
+
+  // Perform the final transformation from the intermediate accumulation type A to the final result type R.
+  Function&lt;A,R&gt; finisher(); 
+
+  // A function that creates and returns a new mutable result container.
+  Supplier&lt;A&gt; supplier(); 
+
+  Set&lt;Collector.Characteristics&gt; characteristics(); 
+
+  static &lt;T, A, R&gt; Collector&lt;T,A,R&gt; of(Supplier&lt;A&gt; supplier, BiConsumer&lt;A,T&gt; accumulator, BinaryOperator&lt;A&gt; combiner, 
+                                       Function&lt;A,R&gt; finisher, Collector.Characteristics... characteristics);
+
+  static &lt;T, R&gt; Collector&lt;T,R,R&gt; of(Supplier&lt;R&gt; supplier, BiConsumer&lt;R,T&gt; accumulator, BinaryOperator&lt;R&gt; combiner, 
+                                    Collector.Characteristics... characteristics);
+}</pre>

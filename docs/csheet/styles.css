@@ -43,6 +43,9 @@ body, html {
 .cs-paragraph .cs-text i {
   letter-spacing: 0.15rem;
 }
+.cs-paragraph .cs-text b {
+  font-size: 1.05rem;
+}
 .cs-paragraph .cs-text i::after {
   white-space: pre;
   content: " ";

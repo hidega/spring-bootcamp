@@ -11,32 +11,38 @@
     <div class="cs-bg" id="cs-bg" tabindex="0">
 
 <div class="cs-textbg" id="cs-textbg"><div class="cs-chapter" data-chapter-name="Java"><div class="cs-title">Java</div>
-<div data-tags="java8 eigth" class="cs-paragraph" id="java-java_8_features">
+<div data-tags="java8 eight" class="cs-paragraph" id="java-java_8_features">
 <div class="cs-title">Java 8 features</div><div class="cs-text">
-Lambda Expression, Stream API, Date and Time API, Functional Interface, Interface Default and Static Methods,
-Optional, Base64 Encoding and Decoding, Collections API Enhancements, Concurrency Enhancements,
-Fork/Join Framework Enhancements, Spliterator, Internal Iteration, Type Annotations and Repeatable Annotations,
+Lambda expressions, Stream API, Date and time API, Functional interfaces, Interface <code>default</code> and static Methods,
+Optional, Base64 encoding and decoding, Collections API enhancements, Concurrency enhancements,
+Fork/Join framework enhancements, Spliterator, Internal iteration, Type annotations and repeatable annotations,
 JVM Parameter Changes.
 
 </div></div>
 <div data-tags="java11 eleven" class="cs-paragraph" id="java-java_11_features">
 <div class="cs-title">Java 11 features</div><div class="cs-text">
 Java 11 cleaned up core APIs (HTTP, Strings) and standardized the modular framework ecosystem.
-The important features include: local-Variable Syntax for Lambda Parameters, standard HTTP Client,
+The important features include: local-variable syntax for lambda parameters, standard HTTP Client,
 executable single-gile source-code programs, Java Flight Recorder integrated directly into the OpenJDK JVM, expanded String and Files APIs.
 </div></div>
 <div data-tags="java17 seventeen" class="cs-paragraph" id="java-java_17_features">
 <div class="cs-title">Java 17 features</div><div class="cs-text">
-Java 17 focused heavily on data-oriented programming (Records, Sealed Classes, basic Pattern Matching) to modernize how we represent logic.
-The important features include: records, sealed classes and interfaces, pattern matching for instanceof, modern switch expressions,
-text blocks bounded by triple quotes, strong Encapsulation of JDK Internals.
+The important features of Java 17 include: 
+records, <code>sealed</code> classes and interfaces, pattern matching for <code>instanceof</code>, modern <code>switch</code> expressions,
+text blocks bounded by triple quotes, strong encapsulation of JDK Internals.
 </div></div>
 <div data-tags="java25 twentyfive" class="cs-paragraph" id="java-java_25_features">
 <div class="cs-title">Java 25 features</div><div class="cs-text">
-Java 25 focused on structural concurrency and developer ergonomics (Flexible Constructors, Scoped Values, Module Imports), making the platform faster, highly concurrent, and cleaner to write
-The important features include: virtual threads, scoped values, flexible constructor bodies, more efficient memory handling in the JVM, compact source file support,
-JNI enhancements and modernization, sequenced collections, primitive types in pattern matching for switch.
+The important of Java 25 features include: virtual threads, scoped values, flexible constructor bodies, 
+more efficient memory handling in the JVM, compact source file support, JNI enhancements and modernization, sequenced collections, 
+primitive types in pattern matching for <code>switch</code>.
 
+</div></div>
+<div data-tags="idempotent" class="cs-paragraph" id="java-idempotent_operation">
+<div class="cs-title">Idempotent operation</div><div class="cs-text">
+In software, an <i>idempotent</i> operation produces the same result and system state whether 
+it runs once or multiple times with identical inputs. It lets systems safely retry failed 
+requests without creating duplicate side effects, such as charging a customer twice.
 </div></div>
 <div data-tags="memory stack heap" class="cs-paragraph" id="java-memory">
 <div class="cs-title">Memory</div><div class="cs-text">
@@ -62,13 +68,13 @@ When we pass an object, the reference in stack memory is copied and the new refe
 <div class="cs-title">Processes and threads</div><div class="cs-text">
 In Java, a <i>process</i> refers to the running of Java Virtual Machine (JVM).
 A <i>thread</i> in Java is a lightweight process that runs within another process.
-A thread lives within a JVM and it can be created or stopped by the Java application at runtime.
+A thread lives within a JVM and it can be created or stopped by the Java application at runtime. Threads can be virtual.
 </div></div>
-<div data-tags="monitor" class="cs-paragraph" id="java-monitor">
+<div data-tags="monitor criticalsection mutualexclusion" class="cs-paragraph" id="java-monitor">
 <div class="cs-title">Monitor</div><div class="cs-text">
 A <i>monitor</i> is a synchronization mechanism that allows threads to have:<br/>
-- mutual exclusion: only one thread can execute the method at a certain point in time, using locks,<br/>
-- cooperation: the ability to make threads wait for certain conditions to be met, using wait-set.<br/>
+- <b>mutual exclusion</b> : only one thread can execute the method at a certain point in time, using locks,<br/>
+- <b>cooperation</b> : the ability to make threads wait for certain conditions to be met, using wait-set.<br/>
 Monitors provide three main features to the concurrent programming:<br/>
 - only one thread at a time has mutually exclusive access to a critical code section,<br/>
 - threads running in a monitor could be blocked while they’re waiting for certain conditions to be met,<br/>
@@ -83,9 +89,11 @@ that monitors memory usage and performs memory cleanup. Once the JVM is low on m
 the unused objects that are not referenced by other objects, then these unused objects are cleaned up by 
 Garbage Collector daemon in JVM.<br/>
 An object can be garbage collected if it is not reachable. There are two cases for deciding 
-eligibility of objects for Garbage Collection. (i) when an object instance that cannot be reached by a live 
-thread, (ii) or a set of circularly referenced instances that cannot be reached by any other instance outside 
-that set.</div></div>
+eligibility of objects for Garbage Collection.<br/> 
+(i) when an object instance that cannot be reached by a live thread, <br/> 
+(ii) or a set of circularly referenced instances that cannot be reached by any other instance outside 
+that set.
+</div></div>
 <div data-tags="classloader" class="cs-paragraph" id="java-classloader">
 <div class="cs-title">Classloader</div><div class="cs-text">
 Classloader is a class that is used to load files in JVM. It loads files from their
@@ -345,7 +353,7 @@ The value of MIN_PRIORITY is 1 and the value of MAX_PRIORITY is 10. Scheduler in
 threads based on the priority of a thread. It is also known as pre-emptive scheduling. The thread with
 higher priority gets preference in execution over a thread with lower priority.
 </div></div>
-<div data-tags="thread state" class="cs-paragraph" id="java-states_of_a_thread">
+<div data-tags="thread state waiting blocked" class="cs-paragraph" id="java-states_of_a_thread">
 <div class="cs-title">States of a thread</div><div class="cs-text">
 A Java thread can exist in one of six distinct states, defined by the <code>Thread.State</code> enum.<br/>
 NEW: A thread that has been created but not yet started via <code>thread.start()</code>.<br/>
@@ -354,7 +362,7 @@ BLOCKED: A thread waiting for a monitor lock to enter or re-enter a synchronized
 WAITING: A thread waiting indefinitely for another thread to perform a specific action (e.g., notifying or joining).<br/>
 TIMED_WAITING: A thread waiting for another thread to perform an action for up to a specified waiting time.<br/>
 </div></div>
-<div data-tags="thread state transitions wait notify sleep join" class="cs-paragraph" id="java-state_transitions_of_a_thread">
+<div data-tags="thread state transitions wait notify sleep join interrupt" class="cs-paragraph" id="java-state_transitions_of_a_thread">
 <div class="cs-title">State transitions of a thread</div><div class="cs-text">
 1. <code>Object::wait()</code> and <code>Object::notify()</code> or <code>notifyAll()</code><br/>
   The wait mechanism requires the calling thread to hold the object's monitor lock.
@@ -471,6 +479,24 @@ When a thread calls <code>Thread.yield</code>, it goes back to the Runnable stat
 <div class="cs-title">Catch exception from another thread</div><div class="cs-text">
 One thread is able to catch an exception thrown by another thread by using <code>Thread.UncaughtExceptionHandler</code>.
 </div></div>
+<div data-tags="callable future" class="cs-paragraph" id="java-callable_and_future">
+<div class="cs-title">Callable and Future</div><div class="cs-text">
+<pre>
+public interface Callable&gt;T&lt; {
+  T call();
+}
+
+public interface Future&gt;T&lt; {
+  boolean cancel(boolean mayInterruptIfRunning);
+  T get(); 
+  T get(long timeout, TimeUnit unit); 
+  boolean isCancelled(); 
+  boolean isDone(); 
+  default T resultNow(); 
+  default Future.State state();
+  default Throwable exceptionNow(); 
+}</pre>
+</div></div>
 <div data-tags="remove collection" class="cs-paragraph" id="java-remove_element_from_collection">
 <div class="cs-title">Remove element from collection</div><div class="cs-text">
 To remove elements from a collection while iterating is by using <code>ListIterator.remove()</code> method. E.g.<pre>
@@ -494,13 +520,77 @@ A <code>Spliterator</code> is a special type of <code>Iterator</code> to travers
 A source can be a collection, an IO channel or a generator function.
 A <code>Spliterator</code> may traverse elements individually or sequentially in bulk.
 </div></div>
+<div data-tags="collectors" class="cs-paragraph" id="java-java_collectors_api_for_streams">
+<div class="cs-title">Java Collectors API for streams</div><div class="cs-text">
+<pre>
+record Employee(String name, String dept, double salary) {}
+
+List<Employee> employees = 
+  List.of(new Employee("Alice", "Backend", 95_000), new Employee("Bob", "Backend", 110_000), new Employee("Carol", "DevOps", 105_000));
+
+// 1. Group by department + downstream mapping (extracts only names per department)
+Map<String, List<String>> namesByDept = employees.stream()
+    .collect(Collectors.groupingBy(Employee::dept,  Collectors.mapping(Employee::name, Collectors.toList())));
+// Result: {Backend=[Alice, Bob], DevOps=[Carol]}
+
+// 2. Group by department + downstream aggregation (average salary per department)
+Map<String, Double> avgSalaryByDept = employees.stream()
+    .collect(Collectors.groupingBy(Employee::dept, Collectors.averagingDouble(Employee::salary)));
+// Result: {Backend=102500.0, DevOps=105000.0}
+
+// 3. Partition into two boolean buckets (salary >= 100k vs. < 100k)
+Map<Boolean, Long> countByHighEarner = employees.stream()
+    .collect(Collectors.partitioningBy(e -> e.salary() >= 100_000,  Collectors.counting()));
+// Result: {false=1, true=2}
+
+// 4. Join strings with delimiter, prefix, and suffix
+String csvNames = employees.stream().map(Employee::name).collect(Collectors.joining(", ", "[", "]"));
+// Result: "[Alice, Bob, Carol]"</pre>
+</div></div>
+<div data-tags="collector" class="cs-paragraph" id="java-collector_interface_for_stream">
+<div class="cs-title">Collector interface for stream</div><div class="cs-text">
+<pre>
+//  T - the type of input elements to the reduction operation
+//  A - the mutable accumulation type of the reduction operation 
+//  R - the result type of the reduction operation
+public interface Collector&lt;T,A,R&gt; {
+  // A function that folds a value into a mutable result container.
+  BiConsumer&lt;A,T&gt; accumulator(); 
+
+  // A function that accepts two partial results and merges them.
+  BinaryOperator&lt;A&gt; combiner(); 
+
+  // Perform the final transformation from the intermediate accumulation type A to the final result type R.
+  Function&lt;A,R&gt; finisher(); 
+
+  // A function that creates and returns a new mutable result container.
+  Supplier&lt;A&gt; supplier(); 
+
+  Set&lt;Collector.Characteristics&gt; characteristics(); 
+
+  static &lt;T, A, R&gt; Collector&lt;T,A,R&gt; of(Supplier&lt;A&gt; supplier, BiConsumer&lt;A,T&gt; accumulator, BinaryOperator&lt;A&gt; combiner, 
+                                       Function&lt;A,R&gt; finisher, Collector.Characteristics... characteristics);
+
+  static &lt;T, R&gt; Collector&lt;T,R,R&gt; of(Supplier&lt;R&gt; supplier, BiConsumer&lt;R,T&gt; accumulator, BinaryOperator&lt;R&gt; combiner, 
+                                    Collector.Characteristics... characteristics);
+}</pre>
+</div></div>
 <div data-tags="optional" class="cs-paragraph" id="java-optional">
 <div class="cs-title">Optional</div><div class="cs-text">
 <pre>
-TODO
-</pre>
+of(value), ofNullable(value), empty(), map(), flatMap(), filter(), 
+or(), orElse(defaultValue), orElseGet(Supplier), orElseThrow(Supplier), 
+ifPresentOrElse(Consumer, Runnable)</pre>
 </div></div>
-<div data-tags="stream terminal operation" class="cs-paragraph" id="java-java_stream_terminal_operations">
+<div data-tags="stream intermediate" class="cs-paragraph" id="java-java_stream_intermediate_operations">
+<div class="cs-title">Java stream intermediate operations</div><div class="cs-text">
+<b>Stateless</b><br/>
+<code>filter(Predicate&lt;T>), map(Function&lt;T, R&gt;), flatMap(Function&lt;T, Stream&lt;R&gt;), mapMulti(BiConsumer&lt;T, Consumer&lt;R&gt;), peek(Consumer&lt;T&gt;)</code><br/>
+<b>Stateful</b><br/>
+<code>distinct(), sorted(), sorted(Comparator&lt;T&gt;), limit(long maxSize), skip(long n), dropWhile(Predicate&lt;T&gt;)</code>
+
+</div></div>
+<div data-tags="stream terminal" class="cs-paragraph" id="java-java_stream_terminal_operations">
 <div class="cs-title">Java stream terminal operations</div><div class="cs-text">
 <code>collect(Collector), count(), reduce(...), min(Comparator), max(Comparator), toArray(), toList(),
 findFirst(), findAny(), allMatch(), anyMatch(), forEach()</code>
@@ -512,11 +602,11 @@ List&lt;Object&gt; flat = list.stream().flatMap(List::stream).toList();</pre>
 </div></div>
 <div data-tags="mdc" class="cs-paragraph" id="java-mdc">
 <div class="cs-title">MDC</div><div class="cs-text">
-MDC in Log4j allows us to fill a map-like structure with pieces of information that are 
+MDC (Mapped Diagnostic Context) in Log4j allows us to fill a map-like structure with pieces of information that are 
 accessible to the appender when the log message is actually written.
 MDC is available in SLF4J and Logback too, under the condition that it is supported by the underlying logging library.
 Configured in <code>logback.xml</code>.<br/>
-MDC implementations typically use ThreadLocals to store the contextual information.  
+MDC implementations typically use thread local objects to store the contextual information.  
 </div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="Pattern"><div class="cs-title">Pattern</div>
@@ -532,8 +622,8 @@ Chain of responsibility, Command, Iterator, Mediator, Memento, Observer, State, 
 <b>Structural patterns</b><br/>
 Adapter or Wrapper, Composite, Decorator, Delegation, Facade, Flyweight, Marker, Proxy 
 </div></div>
-<div data-tags="abstractfactory" class="cs-paragraph" id="pattern-abstract_factory_pattern">
-<div class="cs-title">Abstract factory pattern</div><div class="cs-text">
+<div data-tags="abstractfactory" class="cs-paragraph" id="pattern-abstract_factory_pattern_(c)">
+<div class="cs-title">Abstract factory pattern (C)</div><div class="cs-text">
 Provide an interface for creating families of related or dependent objects without specifying their 
 concrete classes.
 <pre>
@@ -541,51 +631,60 @@ public interface Car { ... }
 
 public interface VehicleFactory {
   Car createCar();
-}</pre>  </div></div>
-<div data-tags="builder" class="cs-paragraph" id="pattern-builder_pattern">
-<div class="cs-title">Builder pattern</div><div class="cs-text">
+}</pre>  
+</div></div>
+<div data-tags="builder" class="cs-paragraph" id="pattern-builder_pattern_(c)">
+<div class="cs-title">Builder pattern (C)</div><div class="cs-text">
 Separate the construction of a complex object from its representation, allowing the same construction 
-process to create various representations.</div></div>
-<div data-tags="factorymethod" class="cs-paragraph" id="pattern-factory_method_pattern">
-<div class="cs-title">Factory method pattern</div><div class="cs-text">
+process to create various representations.
+</div></div>
+<div data-tags="factorymethod" class="cs-paragraph" id="pattern-factory_method_pattern_(c)">
+<div class="cs-title">Factory method pattern (C)</div><div class="cs-text">
 Define an interface for creating a single object, but let subclasses decide which class to instantiate. 
 Factory Method lets a class defer instantiation to subclasses. 
 <pre>
 public class VehicleFactory {
   Car createCar(Object parameters) {...}
-}</pre></div></div>
-<div data-tags="dependencyinjection" class="cs-paragraph" id="pattern-dependency_injection_pattern">
-<div class="cs-title">Dependency Injection pattern</div><div class="cs-text">
+}</pre>
+</div></div>
+<div data-tags="dependencyinjection" class="cs-paragraph" id="pattern-dependency_injection_pattern_(c)">
+<div class="cs-title">Dependency Injection pattern (C)</div><div class="cs-text">
 A class accepts the objects it requires from an injector instead of creating the objects directly.
-We do not create objects, rather declare how they are created.</div></div>
-<div data-tags="lazyinitialization" class="cs-paragraph" id="pattern-lazy_initialization_pattern">
-<div class="cs-title">Lazy initialization pattern</div><div class="cs-text">
+We do not create objects, rather declare how they are created.
+</div></div>
+<div data-tags="lazyinitialization" class="cs-paragraph" id="pattern-lazy_initialization_pattern_(c)">
+<div class="cs-title">Lazy initialization pattern (C)</div><div class="cs-text">
 Tactic of delaying the creation of an object, the calculation of a value, or some other expensive process 
-until the first time it is needed. </div></div>
-<div data-tags="objectpool" class="cs-paragraph" id="pattern-object_pool_pattern">
-<div class="cs-title">Object pool pattern</div><div class="cs-text">
+until the first time it is needed. 
+</div></div>
+<div data-tags="objectpool" class="cs-paragraph" id="pattern-object_pool_pattern_(c)">
+<div class="cs-title">Object pool pattern (C)</div><div class="cs-text">
 Avoid expensive acquisition and release of resources by recycling objects that are no longer in use. 
-Can be considered a generalisation of connection pool and thread pool patterns. </div></div>
-<div data-tags="prototype" class="cs-paragraph" id="pattern-prototype_pattern">
-<div class="cs-title">Prototype pattern</div><div class="cs-text">
+Can be considered a generalisation of connection pool and thread pool patterns. 
+</div></div>
+<div data-tags="prototype" class="cs-paragraph" id="pattern-prototype_pattern_(c)">
+<div class="cs-title">Prototype pattern (C)</div><div class="cs-text">
 Specify the kinds of objects to create using a prototypical instance, and create new objects from the 
 'skeleton' of an existing object, thus boosting performance and keeping memory footprints to a minimum.
-Java Cloneable is anotable antipőattern.</div></div>
-<div data-tags="singleton" class="cs-paragraph" id="pattern-singleton_pattern">
-<div class="cs-title">Singleton pattern</div><div class="cs-text">
-Ensure a class has only one instance, and provide a global point of access to it. </div></div>
-<div data-tags="adapter wrapper" class="cs-paragraph" id="pattern-adapter_or_wrapper_pattern">
-<div class="cs-title">Adapter or Wrapper pattern</div><div class="cs-text">
+Java Cloneable is anotable antipőattern.
+</div></div>
+<div data-tags="singleton" class="cs-paragraph" id="pattern-singleton_pattern_(c)">
+<div class="cs-title">Singleton pattern (C)</div><div class="cs-text">
+Ensure a class has only one instance, and provide a global point of access to it. 
+</div></div>
+<div data-tags="adapter wrapper" class="cs-paragraph" id="pattern-adapter_or_wrapper_pattern_(s)">
+<div class="cs-title">Adapter or Wrapper pattern (S)</div><div class="cs-text">
 Convert the interface of a class into another interface clients expect. An adapter lets classes work 
 together that could not otherwise because of incompatible interfaces. The enterprise integration pattern 
 equivalent is the translator.
 </div></div>
-<div data-tags="composite" class="cs-paragraph" id="pattern-composite_pattern">
-<div class="cs-title">Composite pattern</div><div class="cs-text">
+<div data-tags="composite" class="cs-paragraph" id="pattern-composite_pattern_(s)">
+<div class="cs-title">Composite pattern (S)</div><div class="cs-text">
 Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat 
-individual objects and compositions of objects uniformly.</div></div>
-<div data-tags="decorator" class="cs-paragraph" id="pattern-decorator_pattern">
-<div class="cs-title">Decorator pattern</div><div class="cs-text">
+individual objects and compositions of objects uniformly.
+</div></div>
+<div data-tags="decorator" class="cs-paragraph" id="pattern-decorator_pattern_(s)">
+<div class="cs-title">Decorator pattern (S)</div><div class="cs-text">
 Attach additional responsibilities to an object dynamically keeping the same interface. Decorators provide 
 a flexible alternative to subclassing for extending functionality.
 <pre>
@@ -597,71 +696,84 @@ class ADecorator implements A {
   } 
   @Override
   int x(int n) { return a.x(n); }
-}</pre></div></div>
-<div data-tags="Extend a class by composition instead of subclassing. The object handles a request by delegating to" class="cs-paragraph" id="pattern-delegation_pattern">
-<div class="cs-title">Delegation pattern</div><div class="cs-text">
-a second object (the delegate). Not really for Java, but works well in Kotlin.</div></div>
-<div data-tags="facade" class="cs-paragraph" id="pattern-facade_pattern">
-<div class="cs-title">Facade pattern</div><div class="cs-text">
+}</pre>
+</div></div>
+<div data-tags="Extend a class by composition instead of subclassing. The object handles a request by delegating to" class="cs-paragraph" id="pattern-delegation_pattern_(s)">
+<div class="cs-title">Delegation pattern (S)</div><div class="cs-text">
+a second object (the delegate). Not really for Java, but works well in Kotlin.
+</div></div>
+<div data-tags="facade" class="cs-paragraph" id="pattern-facade_pattern_(s)">
+<div class="cs-title">Facade pattern (S)</div><div class="cs-text">
 Provide a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface 
-that makes the subsystem easier to use. </div></div>
-<div data-tags="flyweight" class="cs-paragraph" id="pattern-flyweight_pattern">
-<div class="cs-title">Flyweight pattern</div><div class="cs-text">
+that makes the subsystem easier to use. 
+</div></div>
+<div data-tags="flyweight" class="cs-paragraph" id="pattern-flyweight_pattern_(s)">
+<div class="cs-title">Flyweight pattern (S)</div><div class="cs-text">
 The goal is to minimize memory by sharing a large number of similar objects — you store the reusable, intrinsic state 
-once and pass the varying, extrinsic state in.</div></div>
-<div data-tags="marker" class="cs-paragraph" id="pattern-marker_pattern">
-<div class="cs-title">Marker pattern</div><div class="cs-text">
-Empty interface to associate metadata with a class. </div></div>
-<div data-tags="proxy" class="cs-paragraph" id="pattern-proxy_pattern">
-<div class="cs-title">Proxy pattern</div><div class="cs-text">
-Provide a surrogate or placeholder for another object to control access to it. </div></div>
-<div data-tags="chainofresponsibility" class="cs-paragraph" id="pattern-chain_of_responsibility_pattern">
-<div class="cs-title">Chain of responsibility pattern</div><div class="cs-text">
+once and pass the varying, extrinsic state in.
+</div></div>
+<div data-tags="marker" class="cs-paragraph" id="pattern-marker_pattern_(s)">
+<div class="cs-title">Marker pattern (S)</div><div class="cs-text">
+Empty interface to associate metadata with a class. 
+</div></div>
+<div data-tags="proxy" class="cs-paragraph" id="pattern-proxy_pattern_(s)">
+<div class="cs-title">Proxy pattern (S)</div><div class="cs-text">
+Provide a surrogate or placeholder for another object to control access to it. 
+</div></div>
+<div data-tags="chainofresponsibility" class="cs-paragraph" id="pattern-chain_of_responsibility_pattern_(b)">
+<div class="cs-title">Chain of responsibility pattern (B)</div><div class="cs-text">
 Avoid coupling the sender of a request to its receiver by giving more than one object a chance to handle 
 the request. Chain the receiving objects and pass the request along the chain until an object handles it. 
-<pre>logger.info("Hello World!")</pre></div></div>
-<div data-tags="command" class="cs-paragraph" id="pattern-command_pattern">
-<div class="cs-title">Command pattern</div><div class="cs-text">
+<pre>logger.info("Hello World!")</pre>
+</div></div>
+<div data-tags="command" class="cs-paragraph" id="pattern-command_pattern_(b)">
+<div class="cs-title">Command pattern (B)</div><div class="cs-text">
 Encapsulate a request as an object, thereby allowing for the parameterization of clients with different 
 requests, and the queuing or logging of requests. It also allows for the support of undoable operations.
-For example <pre>Runnable, Callable</pre></div></div>
-<div data-tags="iterator" class="cs-paragraph" id="pattern-iterator_pattern">
-<div class="cs-title">Iterator pattern</div><div class="cs-text">
-Provide a way to access the elements of an aggregate object sequentially without exposing its underlying representation. </div></div>
-<div data-tags="mediator" class="cs-paragraph" id="pattern-mediator_pattern">
-<div class="cs-title">Mediator pattern</div><div class="cs-text">
+For example <pre>Runnable, Callable</pre>
+</div></div>
+<div data-tags="iterator" class="cs-paragraph" id="pattern-iterator_pattern_(b)">
+<div class="cs-title">Iterator pattern (B)</div><div class="cs-text">
+Provide a way to access the elements of an aggregate object sequentially without exposing its underlying representation. 
+</div></div>
+<div data-tags="mediator" class="cs-paragraph" id="pattern-mediator_pattern_(b)">
+<div class="cs-title">Mediator pattern (B)</div><div class="cs-text">
 Define an object that encapsulates how a set of objects interact. Mediator promotes loose coupling by 
 keeping objects from referring to each other explicitly, and it allows their interaction to vary independently. 
 </div></div>
-<div data-tags="memento" class="cs-paragraph" id="pattern-memento_pattern">
-<div class="cs-title">Memento pattern</div><div class="cs-text">
+<div data-tags="memento" class="cs-paragraph" id="pattern-memento_pattern_(b)">
+<div class="cs-title">Memento pattern (B)</div><div class="cs-text">
 Without violating encapsulation, capture and externalize an object's internal state allowing the object 
 to be restored to this state later.  
 </div></div>
-<div data-tags="observer" class="cs-paragraph" id="pattern-observer_pattern">
-<div class="cs-title">Observer pattern</div><div class="cs-text">
+<div data-tags="observer" class="cs-paragraph" id="pattern-observer_pattern_(b)">
+<div class="cs-title">Observer pattern (B)</div><div class="cs-text">
 Define a one-to-many dependency between objects where a state change in one object results in all its 
 dependents being notified and updated automatically. In Observer design pattern, there is a Subject 
 that maintains the list of Observers that are waiting for any update on the Subject. Once there is an 
 update in Subject it notifies all the observers for the change. If the subject holds a strong reference 
-to observers, and observers are not de-registered in time, it can lead to memory leak.</div></div>
-<div data-tags="state" class="cs-paragraph" id="pattern-state_pattern">
-<div class="cs-title">State pattern</div><div class="cs-text">
+to observers, and observers are not de-registered in time, it can lead to memory leak.
+</div></div>
+<div data-tags="state" class="cs-paragraph" id="pattern-state_pattern_(b)">
+<div class="cs-title">State pattern (B)</div><div class="cs-text">
 Allow an object to alter its behavior when its internal state changes. The object will appear to change 
 its class. State design pattern is used for defining the state machine for an object. Each state of 
 an object is defined in a child class of State class. When different actions are taken on an Object, 
-it can change its state.</div></div>
-<div data-tags="strategy" class="cs-paragraph" id="pattern-strategy_pattern">
-<div class="cs-title">Strategy pattern</div><div class="cs-text">
+it can change its state.
+</div></div>
+<div data-tags="strategy" class="cs-paragraph" id="pattern-strategy_pattern_(b)">
+<div class="cs-title">Strategy pattern (B)</div><div class="cs-text">
 Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the 
 algorithm vary independently from clients that use it. In Java, <code>Collections.sort()</code> method uses strategy 
-design pattern.</div></div>
-<div data-tags="templatemethod" class="cs-paragraph" id="pattern-template_method_pattern">
-<div class="cs-title">Template method pattern</div><div class="cs-text">
+design pattern.
+</div></div>
+<div data-tags="templatemethod" class="cs-paragraph" id="pattern-template_method_pattern_(b)">
+<div class="cs-title">Template method pattern (B)</div><div class="cs-text">
 Define the skeleton of an algorithm in an operation, deferring some steps to subclasses. Template method 
-lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure. </div></div>
-<div data-tags="visitor" class="cs-paragraph" id="pattern-visitor_pattern">
-<div class="cs-title">Visitor pattern</div><div class="cs-text">
+lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure. 
+</div></div>
+<div data-tags="visitor" class="cs-paragraph" id="pattern-visitor_pattern_(b)">
+<div class="cs-title">Visitor pattern (B)</div><div class="cs-text">
 Represent an operation to be performed on instances of a set of classes. Visitor lets a new operation 
 be defined without changing the classes of the elements on which it operates. 
 <pre>
@@ -674,11 +786,13 @@ Files.walkFileTree(Paths.get("/tmp"), new SimpleFileVisitor&lt;Path&gt;() {
   @Override
   public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) { ... }
 });
-</pre></div></div>
+</pre>
+</div></div>
 <div data-tags="rest" class="cs-paragraph" id="pattern-rest">
 <div class="cs-title">REST</div><div class="cs-text">
-The principles of REST (REpresentational State Transfer) are Uniform interface principle, Client–server principle,
-Stateless principle, Cacheable principle, Layered system principle.</div></div>
+The principles of REST (REpresentational State Transfer) are <b>Uniform interface</b> principle, <b>Client–server</b> principle,
+<b>Stateless</b> principle, <b>Cacheable</b> principle, <b>Layered system</b> principle.
+</div></div>
 <div data-tags="cacheable rest" class="cs-paragraph" id="pattern-rest_cacheable_principle">
 <div class="cs-title">REST Cacheable principle</div><div class="cs-text">
 In REST, caching shall be applied to resources when applicable, and then these resources must declare 
@@ -690,13 +804,14 @@ in Server C, for example. A client cannot ordinarily tell whether it is connecte
 server or an intermediary along the way.</div></div>
 <div data-tags="rest uniform" class="cs-paragraph" id="pattern-rest_uniform_interface_principle">
 <div class="cs-title">REST Uniform interface principle</div><div class="cs-text">
-One must decide APIs interface for resources inside the system which are exposed to API consumers. A 
-resource in the system should have only one logical URI, and that should provide a way to fetch related 
-or additional data. Any single resource should not be too large and contain each and everything in its 
-representation. Whenever relevant, a resource should contain links pointing to relative URIs to fetch 
-related information.Also, the resource representations across the system should follow specific guidelines 
-such as naming conventions, link formats, or data format (XML or/and JSON). All resources should be 
-accessible through a common approach such as HTTP GET and similarly modified using a consistent approach.</div></div>
+A resource in the system should have only one logical URI, and that should provide a way to fetch related 
+or additional data. 
+Any single resource should not be too large and contain each and everything in its representation. 
+Whenever relevant, a resource should contain links pointing to relative URIs to fetch related information.
+Also, the resource representations across the system should follow specific guidelines and standards.
+All resources should be accessible through a common approach such as HTTP GET and 
+similarly modified using a consistent approach.
+</div></div>
 <div data-tags="rest clientserver" class="cs-paragraph" id="pattern-rest_client_server_principle">
 <div class="cs-title">REST Client server principle</div><div class="cs-text">
 This constraint essentially means that client applications and server applications must be able to evolve 
@@ -1600,12 +1715,12 @@ A ref is an indirect way of referring to a commit. You can think of it as a user
 a commit hash. This is Git’s internal mechanism of representing branches and tags.</div></div>
 <div data-tags="git merge rebase" class="cs-paragraph" id="git-merge_vs_rebase">
 <div class="cs-title">merge vs rebase</div><div class="cs-text">
-When we merge our feature branch onto the top of the master branch, a new single commit is created in 
-master branch having all the changes made in the feature branch across multiple commits. This new commit 
-is referred to as a merge commit. git rebase will simply take each commit in the feature branch and 
-re-apply it onto the top of the master branch. The commits created on the master branch are entirely 
-new commits with new SHA’s. The changeset within each of these commits, however, remain the same as 
-in its corresponding commit in the feature branch.
+When we <b>merge</b> our feature branch onto the top of the master branch, a new single commit is created in 
+master branch having all the changes made in the feature branch across multiple commits. 
+This new commit is referred to as a merge commit.<br/>
+<b>git rebase</b> will simply take each commit in the feature branch and re-apply it onto the top of the master branch. 
+The commits created on the master branch are entirely new commits with new SHA’s. The changeset within each of 
+these commits, however, remain the same as in its corresponding commit in the feature branch.
 </div></div>
 <div data-tags="gitflow" class="cs-paragraph" id="git-git_flow_branching_model">
 <div class="cs-title">Git flow branching model</div><div class="cs-text">
@@ -1694,10 +1809,10 @@ it as ConfigMap/Secret. Same image runs everywhere.<br/>
 (is app ready to receive traffic?) and livenessProbe: /actuator/health/liveness (is app stuck? should I restart it?).<br/>
 <b>Namespace</b> - In Kubernetes, namespaces are utilized to segregate the resources it handles into distinct and non-intersecting 
 collections.</div></div>
-<div data-tags="logging tracing micrometer zipkin jaeger" class="cs-paragraph" id="k8s-logging_and_tracing_among_services">
+<div data-tags="logging tracing micrometer zipkin jaeger elasticsearch grafana splunk fluentd" class="cs-paragraph" id="k8s-logging_and_tracing_among_services">
 <div class="cs-title">Logging and tracing among services</div><div class="cs-text">
-The moment log.error(...) is executed, the platform splits your log data into two distinct channels.<br/>
-(1) The Log Pipeline (To Splunk, Grafana Loki, or Elasticsearch). 
+The moment <code>log.error(...)</code> is executed, the platform splits your log data into two distinct channels.<br/>
+(1) The Log Pipeline (To Splunk, Grafana Loki, or Elasticsearch + fluentd ). 
 The logging framework like Logback intercepts the call and enrichs it using the MDC.<br/>
 (2) The Tracing Pipeline (To Zipkin, Jaeger, or Grafana Tempo). 
 Spring's telemetry engine (Micrometer Tracing) captures errors.
@@ -1742,6 +1857,25 @@ A broker is a container that holds several topics with their multiple partitions
 Although a broker does not contain whole data, but each broker in the cluster knows 
 about all other brokers, partitions as well as topics.
 
+</div></div>
+</div>
+<div class="cs-chapter" data-chapter-name="RDBMS"><div class="cs-title">RDBMS</div>
+<div data-tags="postgres mysql" class="cs-paragraph" id="rdbms-postgresql_vs_mysql">
+<div class="cs-title">PostgreSQL vs MySQL</div><div class="cs-text">
+<b>Deferrable Foreign Keys</b> : PostgreSQL supports DEFERRABLE INITIALLY DEFERRED constraints, 
+allowing you to temporarily violate a foreign key or unique constraint mid-transaction and validate it only at COMMIT. 
+MySQL checks foreign keys immediately per row/statement and does not support deferrable constraints.<br/>
+<b>Sequences</b> : Postgres has sequences, MySQL not<br/>
+<b>Transactional DDL</b> : In PostgreSQL, almost all DDL statements are fully transactional. 
+In MySQL, DDL statements issue an implicit COMMIT before and after execution, so a failed migration 
+script leaves partial schema changes behind.<br/>
+<b>MVCC Implementation</b> : Both provide non-blocking reads via MVCC (MultiVersion Concurrency Control).
+READ COMMITTED default in Postgres; REPEATABLE READ default in MySQL.
+PostgreSQL stores old row versions directly inside the main table heap.
+MySQL (InnoDB) keeps the latest row in place and stores previous versions in a separate Undo Logs.<br/>
+<b>Locking situations</b> : MySQL's locking mechanism in REPEATABLE READ can trigger unexpected 
+deadlocks under high-concurrency range inserts. PostgreSQL's REPEATABLE READ implements true 
+Snapshot Isolation without blocking concurrent inserts.
 </div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="Example Chapter"><div class="cs-title">Example Chapter</div>

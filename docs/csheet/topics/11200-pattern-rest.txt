@@ -1,5 +1,5 @@
 Pattern
 REST
 rest
-The principles of REST (REpresentational State Transfer) are Uniform interface principle, Client–server principle,
-Stateless principle, Cacheable principle, Layered system principle.
+The principles of REST (REpresentational State Transfer) are <b>Uniform interface</b> principle, <b>Client–server</b> principle,
+<b>Stateless</b> principle, <b>Cacheable</b> principle, <b>Layered system</b> principle.

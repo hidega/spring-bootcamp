@@ -1,5 +1,5 @@
 Pattern
-Lazy initialization pattern 
+Lazy initialization pattern (C)
 lazyinitialization
 Tactic of delaying the creation of an object, the calculation of a value, or some other expensive process 
 until the first time it is needed. 

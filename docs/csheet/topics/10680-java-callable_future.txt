@@ -1,0 +1,18 @@
+Java
+Callable and Future
+callable future
+<pre>
+public interface Callable&gt;T&lt; {
+  T call();
+}
+
+public interface Future&gt;T&lt; {
+  boolean cancel(boolean mayInterruptIfRunning);
+  T get(); 
+  T get(long timeout, TimeUnit unit); 
+  boolean isCancelled(); 
+  boolean isDone(); 
+  default T resultNow(); 
+  default Future.State state();
+  default Throwable exceptionNow(); 
+}</pre>

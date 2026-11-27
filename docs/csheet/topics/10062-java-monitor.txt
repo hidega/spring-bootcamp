@@ -1,9 +1,9 @@
 Java
 Monitor
-monitor
+monitor criticalsection mutualexclusion
 A <i>monitor</i> is a synchronization mechanism that allows threads to have:<br/>
-- mutual exclusion: only one thread can execute the method at a certain point in time, using locks,<br/>
-- cooperation: the ability to make threads wait for certain conditions to be met, using wait-set.<br/>
+- <b>mutual exclusion</b> : only one thread can execute the method at a certain point in time, using locks,<br/>
+- <b>cooperation</b> : the ability to make threads wait for certain conditions to be met, using wait-set.<br/>
 Monitors provide three main features to the concurrent programming:<br/>
 - only one thread at a time has mutually exclusive access to a critical code section,<br/>
 - threads running in a monitor could be blocked while they’re waiting for certain conditions to be met,<br/>

@@ -1,9 +1,9 @@
 Git
 merge vs rebase
 git merge rebase
-When we merge our feature branch onto the top of the master branch, a new single commit is created in 
-master branch having all the changes made in the feature branch across multiple commits. This new commit 
-is referred to as a merge commit. git rebase will simply take each commit in the feature branch and 
-re-apply it onto the top of the master branch. The commits created on the master branch are entirely 
-new commits with new SHA’s. The changeset within each of these commits, however, remain the same as 
-in its corresponding commit in the feature branch.
+When we <b>merge</b> our feature branch onto the top of the master branch, a new single commit is created in 
+master branch having all the changes made in the feature branch across multiple commits. 
+This new commit is referred to as a merge commit.<br/>
+<b>git rebase</b> will simply take each commit in the feature branch and re-apply it onto the top of the master branch. 
+The commits created on the master branch are entirely new commits with new SHA’s. The changeset within each of 
+these commits, however, remain the same as in its corresponding commit in the feature branch.
