@@ -353,7 +353,7 @@ The value of MIN_PRIORITY is 1 and the value of MAX_PRIORITY is 10. Scheduler in
 threads based on the priority of a thread. It is also known as pre-emptive scheduling. The thread with
 higher priority gets preference in execution over a thread with lower priority.
 </div></div>
-<div data-tags="thread state waiting blocked" class="cs-paragraph" id="java-states_of_a_thread">
+<div data-tags="thread state waiting blocked timedwaiting" class="cs-paragraph" id="java-states_of_a_thread">
 <div class="cs-title">States of a thread</div><div class="cs-text">
 A Java thread can exist in one of six distinct states, defined by the <code>Thread.State</code> enum.<br/>
 NEW: A thread that has been created but not yet started via <code>thread.start()</code>.<br/>
@@ -851,8 +851,6 @@ the others can continue to function.<br/>
 <i>Decomposition by business</i> pattern<br/>
 <i>Sidecar pattern</i> components of an application are positioned in a separate processor container, which 
 provides isolation and encapsulation.
-<i>CQRS</i> (Command Query Responsibility Segregation) is a software architecture pattern that 
-separates read and write operations into distinct models.
 
 </div></div>
 <div data-tags="integration gateway aggregator chained" class="cs-paragraph" id="pattern-microservice_integration_patterns">
@@ -868,12 +866,13 @@ and publish it as a REST endpoint.<br/>
 <i>CQRS pattern</i>: The command query responsibility segregation (CQRS) pattern can be useful if you have 
 a large application reading data from an event store. It separates read and update operations, which 
 can otherwise be difficult when processing all entities but only fetching a single one. <br/>
-<i>Saga pattern</i>: Saga is a microservices design option that allows developers to manage eCommerce transactions 
+<i>Saga pattern</i>: Saga is a microservices design option that allows developers to manage transactions 
 across multiple microservices using a sequence of local transactions. Each of these is accompanied by 
 an event that will trigger the next stage. If one transaction fails, this approach can trigger a rollback 
-transaction to compensate for the failure. One of the biggest problems is how to work around transactions 
-that span multiple services. The saga pattern can help with this.<br/>
-<i>Event sourcing pattern</i>: Using a messaging system.</div></div>
+transaction to compensate for the failure.<br/>
+<i>Event sourcing pattern</i>: Store every state change to an entity as an immutable, append-only 
+sequence of events rather than overwriting its current state.
+</div></div>
 <div data-tags="observability metrics healthcheck tracing logaggregation" class="cs-paragraph" id="pattern-microservice_observability_patterns">
 <div class="cs-title">Microservice Observability Patterns</div><div class="cs-text">
 <i>Log aggregation pattern, Performance metrics pattern, Distributed tracing pattern, Health check pattern</i> </div></div>
@@ -926,6 +925,26 @@ the reader from seeing any intermediate, uncommitted, 'dirty' read. It makes no 
 transaction re-issues the read, it will find the same data; ie. data is free to change after it is read.<br/>
 <i>Read uncommitted</i> level allows dirty reads which means that one transaction may see not-yet-committed 
 changes made by other transactions. </div></div>
+<div data-tags="twophasecommit" class="cs-paragraph" id="database_theory-two_phase_commit">
+<div class="cs-title">Two phase commit</div><div class="cs-text">
+Two-phase commit (2PC) is a distributed protocol that ensures a transaction across multiple 
+databases or nodes either commits everywhere or aborts everywhere. 
+A central coordinator manages the process across participant nodes using two steps:i<br/>
+• Phase 1 (Prepare): The coordinator asks all participants if they can commit. Each participant stages the changes, writes to a durable log, locks needed resources, and votes Yes or No.<br/>
+• Phase 2 (Commit or Abort): If every participant votes Yes, the coordinator tells all of them to commit. If any vote No (or time out), the coordinator tells all of them to roll back.<br/>
+2PC guarantees strong atomicity. However, it is a blocking protocol: if the coordinator crashes after collecting votes, participants can remain stuck holding locks until it recovers. Because of latency and blocking risks, it is typically used inside tightly coupled databases rather than across independent microservices.
+</div></div>
+<div data-tags="transactionaloutbox outbox" class="cs-paragraph" id="database_theory-transactional_outbox_pattern">
+<div class="cs-title">Transactional outbox pattern</div><div class="cs-text">
+How to atomically update the database and send messages to a message broker?<br/>
+It’s often undesirable to couple the service to both the database and the message broker.
+If the database transaction commits then the messages must be sent. Conversely, if the database rolls back, 
+the messages must not be sent. Messages must be sent to the message broker in the order they were 
+sent by the service. This ordering must be preserved across multiple service instances that update the same aggregate.<br/>
+The solution is for the service that sends the message to first store the message in the database 
+as part of the transaction that updates the business entities. A separate process then sends the 
+messages to the message broker.
+</div></div>
 <div data-tags="bigonotation" class="cs-paragraph" id="database_theory-big_o_notation">
 <div class="cs-title">Big O notation</div><div class="cs-text">
 O(g) := { f : there exist positive constants c and n' such that 0 &lt;= f(n) &lt;= cg(n) for all n &gt; n' }
@@ -1556,6 +1575,23 @@ Levels defined by <code>Propagation</code><br/>:
 <b><code>SUPPORTS</code></b> - Support a current transaction, execute non-transactionally if none exists.
  
 </div></div>
+<div data-tags="modifying clearAutomatically flushAutomatically" class="cs-paragraph" id="spring-modifying_query_annotation">
+<div class="cs-title">Modifying query annotation</div><div class="cs-text">
+<pre>
+@Modifying(clearAutomatically=true, // Defines whether we should clear the underlying 
+                                    // persistence context after executing the modifying query.
+           flushAutomatically=true  // Defines whether we should flush the underlying 
+                                    // persistence context before executing the modifying query.
+)
+@Query("DELETE FROM AuditLog l WHERE l.createdAt &lt; :cutoff")
+int bulkDeleteArchivedLogs(@Param("cutoff") LocalDate cutoff);</pre>
+</div></div>
+<div data-tags="transactional" class="cs-paragraph" id="spring-external_http_call_inside_a_@transactional_method">
+<div class="cs-title">External HTTP call inside a @Transactional method</div><div class="cs-text">
+Spring holds onto the database connection from the connection pool (e.g., HikariCP) for the entire duration of the transaction. 
+If the external API slows down or times out, database connections stay locked, quickly exhausting the connection pool and crashing unrelated endpoints. 
+External calls should stay outside transaction boundaries, paired with idempotency keys or outbox patterns.
+</div></div>
 <div data-tags="query" class="cs-paragraph" id="spring-query_annotation">
 <div class="cs-title">Query annotation</div><div class="cs-text">
 <pre>
@@ -1572,16 +1608,13 @@ Levels defined by <code>Propagation</code><br/>:
    value           // SQL
 )</pre>
 </div></div>
-<div data-tags="modifying clearAutomatically flushAutomatically" class="cs-paragraph" id="spring-modifying_query_annotation">
-<div class="cs-title">Modifying query annotation</div><div class="cs-text">
-<pre>
-@Modifying(clearAutomatically=true, // Defines whether we should clear the underlying 
-                                    // persistence context after executing the modifying query.
-           flushAutomatically=true  // Defines whether we should flush the underlying 
-                                    // persistence context before executing the modifying query.
-)
-@Query("DELETE FROM AuditLog l WHERE l.createdAt &lt; :cutoff")
-int bulkDeleteArchivedLogs(@Param("cutoff") LocalDate cutoff);</pre>
+<div data-tags="lazyinitializationexception" class="cs-paragraph" id="spring-why_does_lazyinitializationexception_happen?">
+<div class="cs-title">Why does LazyInitializationException happen?</div><div class="cs-text">
+It occurs when code accesses an uninitialized lazy proxy after the Hibernate 
+persistence context (session) has closed—commonly during JSON serialization in a controller. 
+Switching to <code>FetchType.EAGER</code> forces Hibernate to always load relationships even when unneeded, 
+causing massive memory overhead and Cartesian product queries. Instead, fetch required associations 
+explicitly per use case and map to DTOs inside the service layer. 
 </div></div>
 <div data-tags="openinview" class="cs-paragraph" id="spring-open-in-view_antipattern">
 <div class="cs-title">Open-in-view antipattern</div><div class="cs-text">
@@ -2021,10 +2054,25 @@ It created the Postgres, Kafka, Redis, Harbor registry, and the namespaces, quot
 A certificate, usually X.509, is a structured data record - identity, public key, validity period, issuer - 
 encoded in a standard format like PEM/DER, plus a cryptographic hash of that data signed by a trusted issuer's private key. 
 So it binds an identity to a public key, and anyone can verify the binding with the issuer's public key.</div></div>
-</div>
-<div class="cs-chapter" data-chapter-name=""><div class="cs-title"></div>
-<div data-tags="" class="cs-paragraph" id="-">
-<div class="cs-title"></div><div class="cs-text"></div></div>
+<div data-tags="tls" class="cs-paragraph" id="security-tls">
+<div class="cs-title">TLS</div><div class="cs-text">
+TLS runs on top of TCP and gives us confidentiality, integrity and authenticity.<br/>
+First TCP handshake, then TLS handshake: ClientHello -&gt; ServerHello (chosen cipher, random + certificate). <br/>
+The client validates the server's X.509 certificate chain. <br/>
+Then we agree on a symmetric session key using asymmetric crypto. In modern TLS 1.2/1.3 this is ECDHE - Ephemeral Diffie-Hellman: both sides generate a temporary key-pair and exchange only the public part, both compute the same shared secret locally - the symmetric key itself is never sent over the wire. (The old RSA way was client generates a random secret and encrypts it with the server's public key from the certificate.)<br/>
+From that shared secret we derive symmetric session keys, and from then on all application data is encrypted symmetrically, typically AES-GCM, because symmetric is 1000x faster. Because we used ephemeral keys, we get forward secrecy.
+
+</div></div>
+<div data-tags="pkcs12" class="cs-paragraph" id="security-pkcs12">
+<div class="cs-title">PKCS12</div><div class="cs-text">
+PKCS#12 is defined by RFC 7292. It can contain 3 types of objects:<br/>
+1. PrivateKey + certificate chain: This is what people usually mean by "client certificate". It's stored as a PrivateKeyEntry.
+It holds the private key itself which is password-encrypted. And a chain: end-entity cert -&gt; intermediate CA -&gt; root CA.<br/>
+2. Trusted certificate: Just a public certificate, no private key. TrustedCertificateEntry. Used when the file is acting as a truststore.<br/>
+3. SecretKey: Symmetric keys, also possible in PKCS12 since Java 8.<br/>
+A single .p12 can hold many of the above, combined. The entries are identified by aliases.
+
+</div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="NoSQL"><div class="cs-title">NoSQL</div>
 <div data-tags="kafka consumer producer topic" class="cs-paragraph" id="nosql-kafka">

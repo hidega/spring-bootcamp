@@ -1,0 +1,9 @@
+Security
+TLS
+tls
+TLS runs on top of TCP and gives us confidentiality, integrity and authenticity.<br/>
+First TCP handshake, then TLS handshake: ClientHello -&gt; ServerHello (chosen cipher, random + certificate). <br/>
+The client validates the server's X.509 certificate chain. <br/>
+Then we agree on a symmetric session key using asymmetric crypto. In modern TLS 1.2/1.3 this is ECDHE - Ephemeral Diffie-Hellman: both sides generate a temporary key-pair and exchange only the public part, both compute the same shared secret locally - the symmetric key itself is never sent over the wire. (The old RSA way was client generates a random secret and encrypts it with the server's public key from the certificate.)<br/>
+From that shared secret we derive symmetric session keys, and from then on all application data is encrypted symmetrically, typically AES-GCM, because symmetric is 1000x faster. Because we used ephemeral keys, we get forward secrecy.
+

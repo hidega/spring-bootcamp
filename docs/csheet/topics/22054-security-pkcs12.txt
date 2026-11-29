@@ -1,0 +1,10 @@
+Security
+PKCS12
+pkcs12
+PKCS#12 is defined by RFC 7292. It can contain 3 types of objects:<br/>
+1. PrivateKey + certificate chain: This is what people usually mean by "client certificate". It's stored as a PrivateKeyEntry.
+It holds the private key itself which is password-encrypted. And a chain: end-entity cert -&gt; intermediate CA -&gt; root CA.<br/>
+2. Trusted certificate: Just a public certificate, no private key. TrustedCertificateEntry. Used when the file is acting as a truststore.<br/>
+3. SecretKey: Symmetric keys, also possible in PKCS12 since Java 8.<br/>
+A single .p12 can hold many of the above, combined. The entries are identified by aliases.
+
