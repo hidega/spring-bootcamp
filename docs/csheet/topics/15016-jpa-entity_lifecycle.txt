@@ -1,0 +1,23 @@
+JPA
+Entity lifecycle
+entitylifecycle
+<pre>
+                                         +--------------------+
+                                         |     Detached       |
+                                         +--------------------+
+                                                  ^  | detach(entity)
+                                     merge(entity)|  | evict(entity)
+                                                  |  | clear()
+                                                  |  | close()      
+                                                  |  v           queries
++----------------+   persist(entity)     +--------------------+  find(class, id) +------+
+|   Transient    |----------------------&gt;|     Managed        |&lt;-----------------|  DB  |
++----------------+                       +--------------------+ ----------------&gt;+------+
+                                              |   A                 flush()          A
+                                              |   |                                  |
+                               remove(entity) |   | persist(entity)                  |
+                                              v   |                                  |
+                                         +--------------------+        flush()       |
+                                         |     Removed        |----------------------+ 
+                                         +--------------------+
+</pre>

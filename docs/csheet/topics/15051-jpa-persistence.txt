@@ -1,0 +1,19 @@
+JPA
+JPA persistence and entitymanager
+persistenceunit entitymanager persistencecontext entitymanagerfactory
+<pre>
+                                                  +------------------+
+                                                  |   Persistence    |
+                                                  +------------------+
+                                                           | 1
+                                                           | Creates 
+                                                           V *
++------------------+                            +----------------------+
+| Persistence Unit | 1 &lt;--- Configured By --- 1 | EntityManagerFactory |
++------------------+                            +----------------------+
+       | 1                                            1 |
+       | Creates                                        | Creates 
+       V *                                              V *
++--------------------+                           +------------------+
+| PersistenceContext | 1 &lt;-------- Manages --- * |   EntityManager  |
++--------------------+                           +------------------+</pre>

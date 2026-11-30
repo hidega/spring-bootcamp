@@ -1,0 +1,4 @@
+Security
+OpenID
+openid
+OpenID Connect is a thin identity layer built on top of OAuth 2.0: while OAuth 2.0 provides an Access Token for API authorization, OIDC adds a signed JWT ID Token and standard user-info endpoints so applications can verify who the user actually is.

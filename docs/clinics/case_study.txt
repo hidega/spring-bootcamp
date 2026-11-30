@@ -1,0 +1,37 @@
+Dokumedik API
+
+
+1. Egyedi weboldal és konverzióra optimalizált időpontfoglaló (Frontend + API)
+
+A dobozos foglalófelületek gyakran merevek és lassúak. Saját fejlesztéssel teljesen a klinika arculatára szabhatod az élményt:
+• Valós idejű időpontválasztó: Az API-n keresztül lekérdezed az orvosok és szakterületek szabad idősávjait, és egy modern, mobilbarát felületen jeleníted meg őket.
+• Tünetalapú vagy csomagalapú kereső: Olyan intelligens kereső vagy AI-asszisztens építése a weboldalra, amely a páciens panaszai alapján ajánl szakrendelést és szabad időpontot a Dokumedikből.
+• Kétirányú szinkron: A weboldalon leadott foglalás azonnal bekerül a Dokumedik naptárába (páciens létrehozásával vagy azonosításával), így a recepció rögtön látja.
+
+
+
+
+2. Marketing automatizáció, Google és Meta hirdetéskövetés (Analytics & CRM)
+
+A magánklinikák egyik legnagyobb fájdalompontja, hogy nem látják, melyik hirdetésből lett valódi, fizető páciens.
+• Szerveroldali konverziókövetés (Offline Conversions / Meta CAPI / Google Enhanced Conversions): Mivel az API-n keresztül látod, ha egy online foglalásból tényleges megjelenés és számlázás történik, visszaküldhetsz egy anonimizált konverziós eseményt a Google Ads és Meta felé. Így az algoritmusok a fizető páciensekre optimalizálnak, nem csak a kattintásokra.
+• Automatikus páciens-kommunikáció: E-mail és SMS emlékeztetők küldése az időpont előtt (pl. vizsgálatra való felkészülési útmutatóval, parkolási infókkal), majd a vizsgálat után elégedettségmérő kérdőív vagy kontrollvizsgálatra hívó értesítő kiküldése.
+• Lemondott időpontok feltöltése: Ha az API-n keresztül érzékeled, hogy felszabadult egy másnapi időpont, a rendszer automatikusan értesítheti a várólistán lévő pácienseket.
+
+
+
+
+3. Egyedi vezetői és Back-Office webes felület (BI / Menedzsment portál)
+
+A medikai rendszerek riportjai sokszor csak alapvető kimutatásokat adnak. Fejleszthetsz egy saját webes dashboardot a klinika tulajdonosainak és menedzsmentjének:
+• Orvosi jutalék- és teljesítményelszámolás: Az API-ból kinyert teljesített vizsgálatok és bevételek alapján automatizált havi jutalékszámítás orvosonként (eltérő százalékokkal, terembérlet levonásával).
+• Kihasználtsági mutatók: Rendelők, gépek és orvosok kihasználtságának vizualizálása, lemorzsolódási (no-show) statisztikák.
+• Pénzügyi előrejelzés: A jövőbeli előjegyzések alapján várható bevétel tervezése.
+
+
+
+
+4. Páciensportál és digitális betegfelvétel (Pre-visit)
+
+• Online anamnézis és beleegyező nyilatkozatok: A páciens már otthon, a telefonján kitöltheti az adatlapot és a GDPR/beleegyező nyilatkozatokat, amelyek PDF-ként vagy strukturált adatként az API-n keresztül feltöltődnek a Dokumedik pácienskartonjába – így a recepción nem alakul ki sor.
+• Automatikus előlegfizetés (Stripe / SimplePay): Nagyobb értékű vizsgálatoknál vagy gyakran lemondott szakrendeléseknél online bankkártyás előlegfizetés integrálása a foglalási folyamatba.

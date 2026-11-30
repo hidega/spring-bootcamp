@@ -1,0 +1,34 @@
+Spring
+Eager and lazy initialization of Spring beans
+eager lazy
+<table style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Normal (Eager) Dependency</th>
+      <th><code>@Lazy</code> Injection Point</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>When instantiated?</strong></td>
+      <td>During <code>ApplicationContext.refresh()</code> before startup finishes</td>
+      <td>On the first actual method invocation on that dependency</td>
+    </tr>
+    <tr>
+      <td><strong>What is injected into parent?</strong></td>
+      <td>The real bean instance (or its AOP proxy if <code>@Transactional</code>, etc.)</td>
+      <td>A lazy-resolution proxy (<code>TargetSource</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Startup failures</strong></td>
+      <td>Missing beans or constructor exceptions fail fast at startup</td>
+      <td>Deferred until runtime when the bean is first accessed</td>
+    </tr>
+    <tr>
+      <td><strong>Circular dependency role</strong></td>
+      <td>Fails with <code>BeanCurrentlyInCreationException</code> on constructor cycles</td>
+      <td>Breaks constructor circular dependencies because the proxy satisfies the constructor without instantiating the target</td>
+    </tr>
+  </tbody>
+</table>
