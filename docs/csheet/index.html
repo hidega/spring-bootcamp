@@ -1277,6 +1277,18 @@ public class AuditTrailListener {
 @Entity
 public class User { ... }</pre>
 </div></div>
+<div data-tags="pessimistic optimistic" class="cs-paragraph" id="jpa-pessimistic_and_optimistic_locking">
+<div class="cs-title">Pessimistic and optimistic locking</div><div class="cs-text">
+<pre>
+// to achieve optimistics locking, it is sufficient to add the @Version field to an entity.
+public interface InventoryRepository extends JpaRepository&lt;Inventory, Long&gt; {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints({@QueryHint(name = "jakarta.persistence.lock.timeout", value = "3000")})
+    @Query("SELECT i FROM Inventory i WHERE i.id = :id")
+    Optional&lt;Inventory&gt; findByIdForUpdate(@Param("id") Long id);
+}
+</pre>
+</div></div>
 <div data-tags="criteria" class="cs-paragraph" id="jpa-criteria_query">
 <div class="cs-title">Criteria Query</div><div class="cs-text">
 <pre>
@@ -2057,10 +2069,11 @@ and management. K8s decides where to run 50 copies of that container across 20 m
 scales them, and updates them without downtime.</div></div>
 <div data-tags="pod" class="cs-paragraph" id="k8s-kubernetes_pods">
 <div class="cs-title">Kubernetes Pods</div><div class="cs-text">
-The smallest unit in K8s is not a container, it's a <b>Pod</b>. A Pod is a wrapper around 1 (or rarely 2-3) 
+The smallest unit in K8s is not a container, it's a <i>Pod</i>. A Pod is a wrapper around a few (in production usually  2-3) 
 Docker containers that share the same IP, network and storage. 
 1 Pod = 1 running instance of your Spring microservice. If Pod dies, it is replaced, not restarted.<br/>
-Volumes give storage that survives Pod restart. </div></div>
+Volumes give storage that survives Pod restart. 
+</div></div>
 <div data-tags="replicaset deployment" class="cs-paragraph" id="k8s-kubernetes_replica_sets_and_deployments">
 <div class="cs-title">Kubernetes Replica sets and Deployments</div><div class="cs-text">
 <b>ReplicaSets</b> ensures the desired number of identical Pods are running. 

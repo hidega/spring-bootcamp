@@ -1,0 +1,12 @@
+JPA
+Pessimistic and optimistic locking
+pessimistic optimistic
+<pre>
+// to achieve optimistics locking, it is sufficient to add the @Version field to an entity.
+public interface InventoryRepository extends JpaRepository&lt;Inventory, Long&gt; {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints({@QueryHint(name = "jakarta.persistence.lock.timeout", value = "3000")})
+    @Query("SELECT i FROM Inventory i WHERE i.id = :id")
+    Optional&lt;Inventory&gt; findByIdForUpdate(@Param("id") Long id);
+}
+</pre>

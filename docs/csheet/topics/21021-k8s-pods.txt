@@ -1,7 +1,7 @@
 K8s
 Kubernetes Pods
 pod
-The smallest unit in K8s is not a container, it's a <b>Pod</b>. A Pod is a wrapper around 1 (or rarely 2-3) 
+The smallest unit in K8s is not a container, it's a <i>Pod</i>. A Pod is a wrapper around a few (in production usually  2-3) 
 Docker containers that share the same IP, network and storage. 
 1 Pod = 1 running instance of your Spring microservice. If Pod dies, it is replaced, not restarted.<br/>
 Volumes give storage that survives Pod restart. 

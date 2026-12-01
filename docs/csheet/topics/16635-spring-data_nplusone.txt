@@ -11,7 +11,7 @@ public class Department {
 @Entity 
 public class Employee {   
     // Explicitly set to LAZY (JPA defaults @ManyToOne to EAGER)
-    // LAZY does not always solve the issue, often makes things worse
+    // EAGER does not always solve the issue, often makes things worse
     @ManyToOne(fetch = FetchType.LAZY, optional = false) 
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
