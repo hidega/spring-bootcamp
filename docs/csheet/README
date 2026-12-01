@@ -46,10 +46,10 @@ Topics by prefix
 21. K8s [+]
     OCI, docker and podman, orchestration, K8s, Helm charts, Terraform 
 
-22. Security [2]
+22. Security []
     PKCS12, certificates, OAuth2 and OpenID Connect, TLS
 
-23. Messaging [2]
+23. Messaging []
     Kafka, JMS, RabbitMQ
 
 24. RDBMS [2]
