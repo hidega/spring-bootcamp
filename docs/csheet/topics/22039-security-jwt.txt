@@ -1,0 +1,19 @@
+Security
+Example JWT
+jwt
+<pre>
+// header
+{ "alg":"HS256", "typ":"JWT" }
+// payload
+{
+  "iss":"myapp", // issuer, who created the token
+  "sub":"1234567890", // subject, usually the user ID
+  "aud":"myapp-users", // audience, who the token is for 
+  "exp":1796080000, // expiration
+  "nbf":1764768000, // not before
+  "iat":1764768000, // issued at
+  "jti":"abc123-def456", // JWT ID, unique ID to prevent replay
+  "name":"John Doe", // custom claims
+  "email":"john.doe@example.com",
+  "roles":[ "admin", "user" ]  
+}</pre>

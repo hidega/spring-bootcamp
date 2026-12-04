@@ -1744,7 +1744,7 @@ public class Department {
 @Entity 
 public class Employee {   
     // Explicitly set to LAZY (JPA defaults @ManyToOne to EAGER)
-    // LAZY does not always solve the issue, often makes things worse
+    // EAGER does not always solve the issue, often makes things worse
     @ManyToOne(fetch = FetchType.LAZY, optional = false) 
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
@@ -2124,6 +2124,25 @@ For example, it created the OpenShift cluster itself on-prem / AWS / Azure.
 It created the Postgres, Kafka, Redis, Harbor registry, and the namespaces, quotas, service accounts</div></div>
 </div>
 <div class="cs-chapter" data-chapter-name="Security"><div class="cs-title">Security</div>
+<div data-tags="jwt" class="cs-paragraph" id="security-example_jwt">
+<div class="cs-title">Example JWT</div><div class="cs-text">
+<pre>
+// header
+{ "alg":"HS256", "typ":"JWT" }
+// payload
+{
+  "iss":"myapp", // issuer, who created the token
+  "sub":"1234567890", // subject, usually the user ID
+  "aud":"myapp-users", // audience, who the token is for 
+  "exp":1796080000, // expiration
+  "nbf":1764768000, // not before
+  "iat":1764768000, // issued at
+  "jti":"abc123-def456", // JWT ID, unique ID to prevent replay
+  "name":"John Doe", // custom claims
+  "email":"john.doe@example.com",
+  "roles":[ "admin", "user" ]  
+}</pre>
+</div></div>
 <div data-tags="oauth2 authorization" class="cs-paragraph" id="security-oauth2_authorization_code_grant_flow">
 <div class="cs-title">OAuth2 authorization code grant flow</div><div class="cs-text">
 <b>Step 1  - Client Requests Authorization</b>: The authorization process begins on the client side when the client application redirects the user’s web browser to the authorization server's authorization endpoint. This request typically includes parameters such as the client ID, requested scopes, and a redirect URI.<br/>
